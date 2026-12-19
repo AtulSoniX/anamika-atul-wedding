@@ -29,8 +29,7 @@ async function publicRun(width,height,lang,reduce) {
   assert.ok(!requests.some(url=>url.includes('/art/ceremonies/') || url.includes('/art/farewell-') || url.includes('google.com/maps')))
   if(lang==='hi') await page.getByRole('button',{name:'Hindi',exact:true}).click()
   await page.evaluate(()=>document.fonts.ready)
-  await page.locator('.sound').click()
-  assert.ok(await page.locator('.music-note').isVisible())
+  assert.equal(await page.locator('.sound, audio').count(),0)
   const frame=page.locator('.fixed-frame')
   const closedFrame=await frame.boundingBox()
   const courtyard=page.locator('.courtyard-painting')
@@ -128,6 +127,7 @@ async function publicRun(width,height,lang,reduce) {
   if(width===430) {await page.locator('.gallery-chamber').scrollIntoViewIfNeeded();await capture(page,'monogram-hi')}
   const finale=page.locator('.farewell')
   await finale.scrollIntoViewIfNeeded()
+  assert.equal(await page.locator('.sound, audio').count(),0)
   await finale.locator('.farewell-art img').evaluate(img=>img.decode())
   await finale.locator('h2').waitFor()
   assert.match(await finale.locator('h2').innerText(),lang==='en'?/सबसे अनमोल उपहार/:/Your presence is our greatest gift/)
