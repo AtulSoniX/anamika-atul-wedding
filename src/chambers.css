@@ -1,0 +1,190 @@
+.palace-chambers {
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --devanagari: 'Noto Serif Devanagari', serif;
+  --script: 'Allura', cursive;
+  position: relative;
+  background: #330e1d;
+}
+.chamber {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: clamp(5.3rem, 9vh, 8rem) clamp(1.55rem, 7vw, 7.5rem);
+}
+.chamber:focus { outline-offset: -4px }
+.chamber-tools {
+  height: 0;
+  position: sticky;
+  top: max(15px, env(safe-area-inset-top));
+  z-index: 6;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 12px clamp(18px, 3vw, 48px) 0;
+  pointer-events: none;
+}
+.chamber-tools .language { pointer-events: auto }
+.chamber-heading {
+  font: 500 clamp(2.8rem, 5.5vw, 6rem)/1.05 var(--display);
+  text-wrap: balance;
+}
+html[lang=hi] .chamber-heading { font-family: var(--devanagari); line-height: 1.5 }
+.gilt-rule {
+  margin: 1.55rem 0;
+  color: #c49858;
+  height: 1px;
+  width: 88px;
+  background: linear-gradient(90deg, transparent, currentColor 35%, currentColor 65%, transparent);
+  position: relative;
+}
+.gilt-rule::after {
+  content: ''; position: absolute; left: calc(50% - 3px); top: -3px; width: 7px; height: 7px;
+  background: currentColor; transform: rotate(45deg);
+}
+.prayer-chamber {
+  background: radial-gradient(ellipse at 27% 55%, #66232d, transparent 51%), #300d1a;
+  box-shadow: inset 0 24px 65px -48px #130710, inset 0 -20px 40px -38px #e1ae69;
+}
+.prayer-chamber::before, .gallery-chamber::before, .scroll-chamber::before {
+  content: ''; position: absolute; z-index: -1; inset: 0;
+  background: url('/art/paper.webp'); opacity: .5;
+}
+.prayer-layout {
+  width: min(100%, 1140px); margin: auto; display: grid; align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 7vw, 115px);
+}
+.shrine {
+  position: relative; width: 100%; max-width: 460px; justify-self: center;
+  border: 1px solid #bf955a; outline: 1px solid #bd925b70; outline-offset: 5px;
+  box-shadow: 0 18px 64px #1f091b75; border-radius: 3px;
+}
+.shrine-image { display: block; width: 100%; height: auto; border-radius: inherit }
+.shrine-lights { position: absolute; inset: 0; pointer-events: none }
+.shrine-lights i {
+  position: absolute; left: 16%; top: 87%; width: 16%; height: 8%;
+  background: radial-gradient(ellipse, #ffdc8ac2, transparent 70%);
+  mix-blend-mode: screen; animation: shrine-light 3.8s ease-in-out infinite alternate paused;
+}
+.shrine-lights i:nth-child(2) { left: 42%; top: 86%; animation-delay: -1.7s }
+.shrine-lights i:last-child { left: 68%; animation-delay: -2.6s }
+.lit .shrine-lights i { animation-play-state: running }
+@keyframes shrine-light { from { opacity: .22 } to { opacity: .8 } }
+.invocation { color: #f0c789; margin-bottom: .6rem; font-size: clamp(1rem, 1.55vw, 1.42rem) }
+.invocation,.shloka { font-family: var(--devanagari) }
+.prayer-words { color: #fce9c8 }
+.shloka { font-size: clamp(1.25rem, 2.05vw, 2.1rem); color: #e9c587 }
+.chamber .shloka { line-height: 1.95 }
+.shloka span { display: block }
+.prayer-translation { font-size: clamp(1rem, 1.27vw, 1.2rem); line-height: 1.8; margin-top: 1.55rem; max-width: 33rem }
+
+.prayer-translation h3 { color: #e9c587; margin-bottom: .3rem; font-size: .95rem }
+.prayer-blessing { margin: 1.2rem 0 0; color: #e5cbaa; font-size: .94rem; line-height: 1.7 }
+
+.gallery-spread {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+  align-items: center; gap: 1.5vw; color: #51192a;
+}
+.parchment::before, .parchment::after {
+  content: ''; position: absolute; aspect-ratio: 210/137;
+  background: url('/art/floral-corner.webp') left top / contain no-repeat; pointer-events: none;
+}
+.gallery-spread { grid-template-columns:1fr;gap:0 }
+.gallery-parentage {
+  margin: .4rem auto; max-width: 39ch; color: #704837;
+  font: 400 clamp(.875rem, 1.1vw, 1.05rem)/1.65 Lora, Georgia, serif; text-wrap: balance;
+}
+.pair-hindi .gallery-parentage { font-family: var(--devanagari) }
+.gallery-inscription { display: grid; justify-items: center }
+.gallery-monogram { width: clamp(68px, 7.2vw, 110px); margin-bottom: 1.3rem }
+.gallery-heading { font: 500 .94rem/1.5 var(--display); letter-spacing: .18em; text-transform: uppercase }
+.pair-english { margin: 1.5rem 0 1.2rem; font: 400 clamp(2.6rem, 4.2vw, 4.6rem)/1.12 var(--script) }
+.pair-english span { display: block; font: italic 500 .53em/1.15 var(--display); color: #85582c }
+.pair-hindi { margin-block: 1.25rem; font-size: clamp(1.5rem, 2.7vw, 2.5rem); line-height: 1.65; color: #643540 }
+.pair-hindi span { display: block; font-size: .8em; color: #865a37 }
+.gallery-inscription time { color: #603520; font-size: clamp(1.05rem, 1.55vw, 1.45rem) }
+html[lang=hi] .gallery-heading { font-family: var(--devanagari); letter-spacing: 0 }
+
+.gallery-chamber, .scroll-chamber, .countdown-chamber {
+  background: radial-gradient(ellipse at 50% 48%, #672035, #340c1b 68%);
+  padding-inline: clamp(32px, 9vw, 160px); padding-block: clamp(85px, 13vh, 145px);
+}
+.royal-scroll { position: relative; width: min(100%, 1000px); margin: auto; filter: drop-shadow(0 16px 20px #17071266) }
+.parchment {
+  position: relative; text-align: center; padding: clamp(28px, 4vw, 60px) clamp(24px, 4.5vw, 74px);
+  color: #562536; background: url('/art/paper.webp'), linear-gradient(90deg, #caa977, #f9e8c8 8%, #fff1d4 45%, #f9e8c8 92%, #caa977);
+  border-inline: 1px solid #caab73; outline: 1px solid #985b4580; outline-offset: -11px;
+}
+.parchment::before,.parchment::after {
+  width: clamp(65px, 11vw, 118px); opacity: .77;
+  filter: brightness(.52) sepia(.95) saturate(3) hue-rotate(302deg);
+}
+.parchment::before { left: 12px; top: 12px }
+.parchment::after { right: 12px; bottom: 12px; transform: rotate(180deg) }
+.scroll-rod {
+  position: absolute; left: -2.3%; width: 104.6%; height: 22px; z-index: 2;
+  border: 1px solid #9e793b; border-radius: 8px;
+  background: linear-gradient(#ffedaa9c, #744b1640 25%, transparent 45%, #341c12b0 87%, #ffe3a873), var(--tooling, none) center/auto 100%;
+  box-shadow: 0 3px 4px #2e101448; transform: translateY(-50%);
+}
+.unrolled { --tooling: url('/art/scroll-tooling.webp') }
+.scroll-rod::before,.scroll-rod::after {
+  content: ''; position: absolute; top: -22%; height: 144%; width: 16px; border-radius: 60% 32%;
+  border: 1px solid #be8e51; background: linear-gradient(90deg, #7d441f, #f4cf88 39%, #a77435 65%, #d8ad67);
+}
+.scroll-rod::before { left: -7px }.scroll-rod::after { right: -7px; transform: scaleX(-1) }
+.scroll-lotus { width: 68px; height: 48px; object-fit: contain; margin: 0 auto clamp(16px, 2.5vh, 32px) }
+.letter-language { max-width: 40rem; margin-inline: auto; padding: 8px clamp(12px, 2.1vw, 36px); line-height: 1.85 }
+.letter-language h3 { font: 500 clamp(1.8rem, 2.95vw, 3.1rem)/1.25 var(--display); margin-bottom: 1.1rem }
+.letter-language:lang(hi) h3 { font: 400 clamp(1.35rem, 2.1vw, 2rem)/1.55 var(--devanagari) }
+.letter-language:lang(en) { font-family: Lora, Georgia, serif }
+.signature { font: 400 clamp(1.8rem, 2.5vw, 2.5rem)/1.35 var(--script); margin-top: 1rem }
+.letter-language:lang(hi) .signature { font: 400 1.25rem/1.6 var(--devanagari) }
+.family-signature { margin-top: .8rem }.family-signature small { display: block; color: #784e39 }
+.parchment-seal { margin: 1.7rem auto 0; border: 2px double #a35a51; width: 49px; aspect-ratio: 1; border-radius: 50%; background: #68192c; display: grid; place-items: center; box-shadow: 0 2px 4px #502a1f55 }
+.parchment-seal img { width: 70% }
+
+.countdown-chamber { color: #562536; text-align: center; background: #300e1c }
+.countdown-palace { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42% }
+.countdown-chamber::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, #240916e8, #360f21d1 42%, #330d1dc4 75%, #260b18d1) }
+.countdown-content { width: min(100%, 930px); margin: auto }
+.countdown-lotus { width: 68px; margin: 0 auto 1.4rem }
+.countdown-content .gilt-rule { margin: 1.5rem auto }
+.date-seal { position: relative; display: grid; place-items: center; width: min(100%, 28rem); min-height: 4.8rem; margin: auto; padding: .65rem; border: 1px solid #b9955b; background: #fff0d3 }
+.date-seal time { color: #5e2836; line-height: 1.5; text-wrap: balance }
+.date-seal time:focus { outline: none }
+.date-foil { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair }
+.reveal-space { display: grid; align-items: center; min-height: clamp(9rem, 18vw, 13rem) }
+.scratch-prompt { font-size: 1rem; line-height: 1.6; color: #694531 }
+.reveal-date { padding: .45rem .8rem; margin-top: .4rem; text-decoration: underline; text-underline-offset: .25rem; color: #681b32 }
+.reveal-date:focus-visible { outline: 2px solid #713447; outline-offset: 2px }
+.countdown-result { width: 100%; animation: appear .4s backwards }
+.clock { margin: 1.5rem auto 1rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 780px }
+.clock > div { display: grid; justify-items: center; gap: 1rem }
+.clock > div + div { border-inline-start: 1px solid #c6a15b73 }
+.clock strong { color: #795023; font: 500 clamp(3.3rem, 7.5vw, 7.6rem)/.95 var(--display); font-variant-numeric: lining-nums tabular-nums }
+.clock span { font: 500 .95rem/1.5 var(--display); letter-spacing: .13em; text-transform: uppercase }
+.clock-zone { color: #694531; font-size: .93rem }
+html[lang=hi] .clock :is(strong,span) { font-family: var(--devanagari); letter-spacing: 0 }
+@media (max-width: 760px) {
+  .prayer-layout { grid-template-columns: 1fr; gap: 26px; text-align: center }
+  .shrine { width: min(76vw, 37svh, 310px) }
+  .prayer-chamber { padding-inline: 22px }
+  .gilt-rule { margin: 1.15rem auto }
+  .prayer-translation { margin: 1rem auto 0 }
+  .gallery-heading { font-size: .88rem }
+  .gallery-monogram { margin-bottom: 1rem }
+  .pair-english { margin: 1rem 0 }
+  .gallery-chamber, .scroll-chamber, .countdown-chamber { padding-inline: 26px }
+  .letter-language { padding: 0 3px; font-size: 1rem }
+  .letter-language h3 { margin-bottom: .65rem }.signature { margin-top: .65rem }
+  .scroll-rod { height: 17px }.scroll-rod::before,.scroll-rod::after { width: 13px }
+  .clock { gap: 0; margin-block: 2.3rem 1.3rem }
+  .clock strong { font-size: clamp(2.4rem, 10.5vw, 4.5rem) }.clock span { font-size: .8rem; letter-spacing: .035em }
+  .clock strong { font-size: clamp(1.95rem, 8vw, 4rem) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shrine-lights i { animation: none }.shrine { transform: none !important }
+}

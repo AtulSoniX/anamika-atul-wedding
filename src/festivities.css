@@ -1,0 +1,109 @@
+.festivities-link { display:inline-block; padding:.4rem .15rem; color:#662236; border-bottom:1px solid #af8956 }
+.festivities-link:focus-visible { outline:2px solid #803d40;outline-offset:3px }
+.fest-index,.event-hall {
+  position:relative; isolation:isolate; min-height:100svh;
+  color:#f8eaca; background:#340e1b; scroll-margin-top:0;
+}
+.fest-index:focus,.event-hall:focus { outline-offset:-5px }
+.fest-index {
+  display:grid; grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  background: url('/art/paper.webp'),#f8e9cc; color:#52162a;
+}
+.fest-preview { position:relative; overflow:hidden; min-height:100%; background:#371423 }
+.fest-preview img,.hall-painting img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 51% }
+.fest-preview::after {
+  content:'';pointer-events:none;position:absolute;inset:17px;border:1px solid #f8d59d91;
+  box-shadow:0 0 0 4px #35141a28;
+}
+.preview-caption {
+  position:absolute;inset:auto 0 0;padding:5rem 2rem 2.4rem;text-align:center;
+  background:linear-gradient(transparent,#260711d9);color:var(--ivory);
+  font:500 clamp(2.2rem,4vw,4.5rem)/1.2 var(--display);
+}
+.timeline-page { padding:clamp(4.5rem,9vh,7rem) clamp(2.25rem,6vw,7rem);align-self:center }
+.timeline-lotus { width:45px; margin-bottom:.85rem }
+.timeline-page h2 { font:500 clamp(2.65rem,4.75vw,5.9rem)/.99 var(--display); text-wrap:balance; margin-bottom:1.8rem }
+.fest-timeline { list-style:none; margin:0; padding:0; position:relative }
+.fest-timeline::before { content:'';position:absolute;top:27px;bottom:27px;left:4px;width:1px;background:#aa813e }
+.fest-timeline li { position:relative; padding-inline-start:28px }
+.fest-timeline li::before {
+  content:''; position:absolute; top:calc(50% - 3px); left:1px; width:7px; height:7px;
+  background:#b29053;border:1px solid #926b34;outline:3px solid #f7e7c9; transform:rotate(45deg)
+}
+.fest-timeline a {
+  display:flex;align-items:center;gap:1rem;padding:.32rem 0;
+  border-bottom:1px solid #a77e462c;font:500 clamp(1.3rem,1.9vw,1.85rem)/1.25 var(--display);
+}
+.fest-timeline img { height:44px;width:36px;border-radius:18px 18px 2px 2px;object-fit:cover;border:1px solid #ae8853 }
+.fest-timeline a:hover,.fest-timeline a:focus-visible { color:#9a4037 }
+.fest-timeline a:focus-visible { outline:2px solid #8a5528;outline-offset:2px }
+.event-hall {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-content:stretch;
+  background:radial-gradient(ellipse at 78% 42%,color-mix(in srgb,var(--ceremony-accent) 12%,#3e1022),#290d17 76%);
+}
+.hall-painting { position:relative; overflow:hidden; min-height:100%; background:#371623 }
+.hall-painting::after {content:'';position:absolute;inset:0;background:linear-gradient(0deg,#260b199c,transparent 18%,transparent 86%,#260b193b)}
+.event-hall::after {content:''; position:absolute; inset:16px; border:1px solid #d8b47365;pointer-events:none;z-index:2}
+.hall-script {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  padding:clamp(7rem,12vh,11rem) clamp(2rem,4.5vw,6rem); background:url('/art/paper.webp');
+}
+.ceremony-emblem { width:clamp(80px,9vw,136px); height:auto; color:var(--ceremony-accent);overflow:visible }
+.hall-script h3 { font:500 clamp(3.2rem,6.7vw,7.6rem)/1.08 var(--display); color:#f8eacf; margin:.55rem 0 0 }
+.hall-script .gilt-rule { color:var(--ceremony-accent); margin:1.45rem auto }
+.hall-script time { color:var(--ceremony-accent); text-wrap:balance; font-size:clamp(1rem,1.4vw,1.4rem) }
+.hall-script p,.hall-script address { max-width:35em; line-height:1.7; margin:.35rem 0; overflow-wrap:anywhere }
+.hall-script address {font-style:normal}.event-venue {font-size:1.25rem}
+.event-actions,.hall-nav { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center }
+.event-actions { margin-top:1.2rem }
+.event-actions :is(a,button) { padding:.45rem .7rem; border-bottom:1px solid var(--ceremony-accent); color:#fff0cf }
+.hall-nav {
+  position:absolute; right:clamp(30px,4vw,70px); left:clamp(30px,4vw,70px); bottom:clamp(32px,5vh,65px);
+  justify-content:space-between;z-index:3; font:500 1.05rem/1.35 var(--display);
+}
+.hall-nav a { background:#320f1deb;color:#ffe5bb; padding:.5rem .85rem;border:1px solid #c19d615c }
+.hall-nav a:hover,.event-actions :is(a,button):hover {color:white;border-color:var(--ceremony-accent)}
+.festival-petals {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.festival-petals i { position:absolute; top:-15px; width:10px;height:7px;animation:fest-fall 11s linear infinite }
+.festival-petals.rose i { background:url('/art/petal.webp') center/contain no-repeat }
+.festival-petals.marigold i {background:linear-gradient(30deg,#cf771e,#ffbf40);border-radius:15% 70% 30% 70%}
+@keyframes fest-fall {0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%,85%{opacity:.78}100%{transform:translate3d(55px,106svh,0) rotate(256deg);opacity:0}}
+.performing .ring-a {animation:join-left 1.9s ease-out both}.performing .ring-b {animation:join-right 1.9s ease-out both}
+@keyframes join-left { from{transform:translateX(-14px)} } @keyframes join-right { from{transform:translateX(14px)} }
+.performing .glint,.performing .bulb {animation:fest-twinkle 2.8s ease-in-out infinite alternate}
+@keyframes fest-twinkle {from{opacity:.35}to{opacity:1}}
+.performing .waving-flame { transform-box:fill-box; transform-origin:bottom;animation:fest-flame 2.2s ease-in-out infinite alternate }
+@keyframes fest-flame {from{transform:scaleY(.9) rotate(-3deg);opacity:.72}to{transform:scaleY(1.04) rotate(3deg)}}
+.performing .henna-line {stroke-dasharray:1;animation:draw-vine 2.2s ease-out both}
+@keyframes draw-vine {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.performing .henna-vine,.performing .procession {transform-origin:center;animation:fest-sway 4s ease-in-out infinite alternate}
+@keyframes fest-sway {from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.performing .chandelier {animation:fest-illuminate 2.8s ease-out both}
+@keyframes fest-illuminate {from{opacity:.18}to{opacity:1}}
+html[lang=hi] :is(.timeline-page h2,.fest-timeline a,.preview-caption,.hall-script h3,.hall-nav) {font-family:var(--devanagari);line-height:1.5}
+html[lang=hi] .hall-script h3 {font-size:clamp(2.4rem,5.1vw,5.5rem)}
+@media(max-width:760px) {
+  .fest-index {display:block}
+  .fest-preview {min-height:0;height:clamp(120px,23svh,210px)}
+  .fest-preview img {object-position:50% 56%}.preview-caption {display:none}
+  .timeline-page {padding:2rem max(31px,7vw) 3rem}.timeline-page h2{margin-bottom:1.35rem}
+  .timeline-lotus {width:36px}.fest-timeline a {font-size:1.4rem}
+  .event-hall {grid-template-columns:minmax(0,1fr);align-items:end}
+  .hall-painting {position:absolute;inset:0}
+  .hall-painting img {object-position:center}
+  .hall-painting::after {background:linear-gradient(0deg,#260a17 1%,#310c1cec 20%,#330e21ab 35%,transparent 67%)}
+  .hall-script {position:relative;background:transparent;padding:13rem 1.7rem 7.3rem;min-width:0;
+    text-shadow:0 2px 15px #200814}
+  .hall-script:has(.event-message,.event-venue,address) {background:linear-gradient(transparent,#300c1ae8 28%)}
+  .hall-script h3 {font-size:clamp(3rem,12vw,5rem)}
+  .hall-script .gilt-rule {margin:1rem auto}
+  .ceremony-emblem {width:72px}
+  .hall-nav {right:24px;left:24px;bottom:25px; gap:.35rem; font-size:.88rem}
+  .hall-nav a {padding:.45rem .55rem}
+  .event-hall::after {inset:10px}
+}
+@media(prefers-reduced-motion:reduce) {.event-hall * {animation:none!important;scroll-behavior:auto!important}}
+
+.fest-timeline .fest-day {margin-block:1.15rem .36rem; color:#6e362c; font-size:.92rem}
+.fest-timeline .fest-day::before {width:9px;height:9px;left:0;background:#b98d4c}
+.map-verification {display:block;margin:.55rem 0;color:inherit;font-size:.82rem}

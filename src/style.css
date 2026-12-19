@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{--gold:#c6a15b;--ivory:#fff5e3;--wine:#510f24;--red:#8e2430;color:var(--ivory);background:#330d19;font:100% Lora,Georgia,serif;font-synthesis:none}
+*{box-sizing:border-box}
+html,body,#root{margin:0;min-height:100%}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex="-1"]:focus-visible{outline:2px solid #ffe8a8;outline-offset:5px}
+button:disabled{cursor:wait}
+:lang(hi){font-family:'Noto Serif Devanagari',serif}
+.folio{height:100svh;min-height:690px;overflow:hidden;background:#340d1b}
+.palace{position:absolute;inset:0;overflow:hidden;background:#330d19}
+.camera{position:absolute;inset:0;container-type:size;isolation:isolate}
+.courtyard-painting,.courtyard-surround{max-height:100svh}
+.registration{
+ position:absolute;left:50%;top:50%;width:max(100%,calc(100cqh * 941 / 1672));
+ aspect-ratio:941/1672;transform:translate(-50%,-50%)
+}
+.courtyard-painting{object-fit:contain;object-position:center}
+.courtyard-surround{
+ position:absolute;inset:0;background:linear-gradient(#370c20b0,#2a0a17d9),url('/art/palace-courtyard.webp') center / cover;
+}
+.entrance-foreground{position:absolute;inset:0;perspective:1100px}
+.art-full,.door img,.door-shade{position:absolute;inset:0;width:100%;height:100%}
+.door{position:absolute;top:18.54067%;height:71.29187%;backface-visibility:hidden}
+.left{left:13.60255%;width:36.55685%;transform-origin:3% 50%}
+.right{left:50.1594%;width:36.87566%;transform-origin:96% 50%}
+.door-shade{background:#1a0405;mask-size:100% 100%}
+.fixed-frame{pointer-events:none}
+.lantern{position:absolute;top:25.1%;width:6%;height:3%;border-radius:50%;background:#ffe9a8;filter:blur(9px);mix-blend-mode:screen;animation:flame 4s ease-in-out infinite alternate}
+.lantern.l{left:8%}.lantern.r{right:8%;animation-delay:-2s}
+@keyframes flame{from{opacity:.1}to{opacity:.48}}
+.vellum{
+ position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse 42% 66% at 50% 49%,#300614df 0%,#3708189e 55%,transparent 100%),
+ linear-gradient(0deg,#220612a8,transparent 25%,transparent 72%,#210511b5)
+}
+.reveal-veil{
+ position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,#2b0817de,#330d1dc9 24%,#330d1d59 49%,transparent 70%,#210511bd)
+}
+.page-frame{pointer-events:none;position:absolute;inset:17px;border:1px solid #d8ac634a;z-index:4}
+.page-frame i{position:absolute;width:27px;height:27px;border:solid #d4ae70;border-width:1px 0 0 1px;left:-1px;top:-1px}
+.page-frame i:after{content:'';position:absolute;width:6px;height:6px;top:4px;left:4px;background:#d4ae70;transform:rotate(45deg)}
+.page-frame .tr,.page-frame .br{left:auto;right:-1px;transform:rotate(90deg)}
+.page-frame .bl,.page-frame .br{top:auto;bottom:-1px;transform:rotate(-90deg)}
+.page-frame .br{transform:rotate(180deg)}
+.topline,.folio-foot{position:absolute;left:clamp(32px,4.5vw,78px);right:clamp(32px,4.5vw,78px);z-index:5}
+.topline{top:clamp(33px,5.4vh,60px)}
+.wordmark{gap:.85rem;font:500 .86rem 'Cormorant Garamond',serif;text-transform:uppercase;letter-spacing:.2em;color:#f0d9b1}
+.wordmark img{width:36px;height:28px;object-fit:contain}
+.controls{gap:11px;position:relative}
+.language,.sound{color:#f4dfb6;border:1px solid #d7b2748c;background:#310d1bea;box-shadow:0 2px 13px #26061318}
+.language{border-radius:30px;padding:3px;gap:2px}
+.language button{min-width:39px;min-height:30px;font-size:.8rem;line-height:1;border-radius:20px;padding:5px 8px}
+.language button:lang(hi){padding-top:9px}
+.language [aria-pressed=true]{background:#d9bc86;color:#361321}
+.sound{border-radius:50%;width:39px;height:39px}
+.sound:hover,.language button:hover{border-color:var(--ivory);filter:brightness(1.12)}
+.music-note{position:absolute;top:calc(100% + 12px);right:0;width:215px;padding:14px 17px;border:1px solid #a58153;background:#380f1e;color:var(--ivory);font-size:.875rem;line-height:1.55}
+.paper{position:relative;height:100%;width:100%;display:grid;place-items:center;pointer-events:none}
+.inscription{text-shadow:0 2px 16px #230411a6}
+.inscription{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 5%;width:100%;transition:opacity .36s}
+.opening .inscription{opacity:0}
+.monogram{width:clamp(79px,9.8vh,114px);height:auto;margin-bottom:clamp(16px,2.6vh,29px);filter:drop-shadow(0 3px 8px #1f020a70)}
+.blessing{display:flex;align-items:center;gap:14px;font-size:clamp(1.03rem,1.48vw,1.34rem);color:#e0c48f}
+.blessing i{height:1px;width:33px;background:linear-gradient(90deg,transparent,#bc9456)}
+.blessing i:last-child{transform:rotate(180deg)}
+.names,.formal-names{font-family:'Allura',cursive;font-weight:400;line-height:.98;margin:clamp(19px,3.1vh,34px) 0 0;color:#fff1db;text-shadow:0 3px 20px #24040c46}
+.names{font-size:clamp(5.4rem,min(8vw,12.7vh),9rem)}
+.names span,.formal-names span{display:block}
+.names em,.formal-names em{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.32em;line-height:.92;color:#ddb981;margin:.01em 0 .18em}
+.ornament{display:flex;align-items:center;gap:7px;margin:clamp(14px,2.4vh,24px) 0 15px}
+.ornament i{height:1px;width:36px;background:linear-gradient(90deg,transparent,#c8a66e)}
+.ornament i:last-child{transform:rotate(180deg)}
+.ornament b,.scene-marks i{width:5px;height:5px;background:#d7b878;transform:rotate(45deg)}
+time{font:500 clamp(1.03rem,1.55vw,1.42rem) 'Cormorant Garamond',serif;letter-spacing:.13em;text-transform:uppercase;color:#f5dfb9}
+.open-button,.garden-replay{pointer-events:auto;justify-content:center;gap:12px;margin-top:clamp(21px,3.4vh,38px);padding:14px 29px;min-height:49px;font:500 1.15rem 'Cormorant Garamond',serif;letter-spacing:.035em}
+.open-button{position:relative;background:linear-gradient(112deg,#ddbf84,#efd6a2 42%,#d5b475);color:#36131a;box-shadow:0 6px 25px #26081160;border:1px solid #efd6a2;border-radius:3px;transition:filter .2s,transform .2s}
+.open-button:after{content:'';position:absolute;inset:3px;border:1px solid #82583366;border-radius:1px}
+/* Center the visible Devanagari lettering within the envelope's line. */
+.open-button:lang(hi) > span{line-height:1.25;transform:translateY(.16em)}
+.open-button:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.folio-foot{bottom:clamp(32px,5vh,55px);color:#efdbb7}
+.explore{display:flex;align-items:center;gap:13px;text-transform:uppercase;font:500 .77rem 'Cormorant Garamond',serif;letter-spacing:.17em}
+.scene-marks{display:flex;gap:8px}.scene-marks i{background:none;border:1px solid #f2dcb8}.scene-marks i:first-child,.opening .scene-marks i:nth-child(2){background:#f2dcb8}
+.petals{position:absolute;inset:0;overflow:hidden;z-index:2}
+.petals i{position:absolute;top:-3%;width:16px;height:12px;background:url('/art/petal.webp') center/contain no-repeat;animation:drift linear infinite;opacity:0}
+@keyframes drift{0%{transform:translate3d(0,0,0) rotate(15deg);opacity:0}8%,85%{opacity:.52}100%{transform:translate3d(6vw,110svh,0) rotate(315deg);opacity:0}}
+.family{font:500 clamp(1.3rem,2vw,1.9rem) 'Cormorant Garamond',serif;color:#efdbb7}
+.invite-line{font-size:clamp(.93rem,1.18vw,1.14rem);margin-top:8px}
+.formal-names{font-size:clamp(2.8rem,4.5vw,5.2rem);line-height:1.12}
+.formal-names em{font-size:.5em;line-height:1.3}
+.garden-replay{border:1px solid #d8b77b91;color:#f6e6c9;border-radius:2px}
+.garden-replay:hover{background:#ce9f681c}
+.announcement>*{animation:appear .6s backwards}
+.announcement>*:nth-child(2){animation-delay:.06s}.announcement>*:nth-child(3){animation-delay:.13s}.announcement>*:nth-child(4){animation-delay:.21s}.announcement>*:nth-child(n+5){animation-delay:.32s}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}}
+.explore{margin-inline-start:auto;padding:8px;background:#360e1dee;border-radius:2px}
+html[lang=hi] :is(.wordmark,.names,.formal-names,.family,.invite-line,.open-button,.garden-replay,.explore,time,.names em,.formal-names em){font-family:'Noto Serif Devanagari',serif;letter-spacing:0}
+html[lang=hi] .names{font-size:clamp(3.3rem,5.4vw,5.4rem);line-height:1.22}
+html[lang=hi] .formal-names{font-size:clamp(2rem,3vw,3.6rem);line-height:1.5}
+@media(max-width:900px) and (orientation:portrait){
+  .folio{min-height:660px}
+  .palace{inset:0}
+  .vellum{background:linear-gradient(0deg,#290815eb 0%,#360d1c43 17%,#320b1a25 79%,#260713bb),radial-gradient(ellipse 44% 52% at 50% 54%,#350916fa 12%,#390919e8 55%,#2e071355 87%,transparent 120%)}
+  .page-frame{inset:10px}
+  .topline,.folio-foot{left:24px;right:24px}.topline{top:24px}.folio-foot{bottom:25px}
+  .wordmark{font-size:.73rem;letter-spacing:.13em;gap:7px}.wordmark img{width:27px}
+  .controls{gap:6px}.language button{min-width:32px}.sound{width:36px;height:36px}
+  .paper{width:100%}.inscription{padding:2vh 6% 0}
+  .monogram{width:74px;margin-bottom:17px}
+  .names{font-size:clamp(5.3rem,13.2svh,7.1rem)}
+  .formal-names{font-size:clamp(2.65rem,9.5vw,4.1rem)}
+  .courtyard .paper{align-items:start}.announcement{padding-top:max(99px,12svh)}
+  .announcement .monogram{display:none}.announcement .family{font-size:1.28rem}
+  .announcement .invite-line{font-size:.9rem;margin:6px 0}.announcement .formal-names{margin-top:8px;line-height:1}
+  .announcement .formal-names em{font-size:.45em;line-height:.95}
+  .announcement .ornament{margin:9px 0}
+  .explore{letter-spacing:.09em;font-size:.75rem;gap:8px}
+}
+@media(max-height:650px) and (orientation:landscape){
+ .folio{min-height:400px}.topline{top:23px}.folio-foot{bottom:22px}.page-frame{inset:9px}
+ .monogram{width:48px;margin-bottom:6px}.blessing{font-size:1rem}.names{font-size:clamp(3rem,12vh,5rem);margin-top:7px}
+ .ornament{margin:5px 0}.open-button{margin-top:10px;min-height:38px;padding:6px 18px}
+ .formal-names{font-size:2.5rem;margin-top:5px}.family{font-size:1.24rem}.invite-line{font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+ .petals{display:none}
+}
+/* Let the whole painting settle before the announcement appears. */
+.vellum{transition:opacity .65s ease}
+.opening .vellum,.courtyard .vellum{opacity:0}
+@media(max-width:365px) and (orientation:portrait){
+ .topline,.folio-foot{left:18px;right:18px}
+ .wordmark{font-size:.66rem;letter-spacing:.07em;gap:4px}
+ .wordmark img{width:22px}
+ .names{font-size:5.2rem}
+ .formal-names{font-size:2.45rem}
+ .language button{min-width:29px}
+}
+@media(min-width:901px), (orientation:landscape) {
+ .closed .names,.opening .names{display:flex;align-items:center;justify-content:center;gap:.24em;flex-wrap:wrap}
+ .closed .names em,.opening .names em{line-height:1;margin:0}
+ .paper{max-width:65rem;margin-inline:auto}
+ .courtyard .paper{align-items:start}
+ .announcement{padding-top:clamp(4.5rem,11svh,8rem)}
+ .announcement .monogram{display:none}
+ .announcement .formal-names{font-size:clamp(2rem,min(5vw,7svh),4.5rem);margin-top:clamp(6px,1.6svh,16px);line-height:1}
+ .announcement .ornament{margin:clamp(5px,1.3svh,12px) 0}
+}
+@media(min-aspect-ratio:1/1) {
+ .vellum{background:radial-gradient(ellipse 52% 78% at 50% 47%,#320816d6,#37081880 53%,transparent 98%),
+   linear-gradient(0deg,#220612ba,transparent 29%,transparent 74%,#210511ac)}
+}
+
+@media(min-width:901px) and (orientation:landscape){
+ .courtyard-painting{object-fit:cover;object-position:center 65%;max-height:none}
+ .courtyard-surround{display:none}
+ .reveal-veil{background:linear-gradient(180deg,#2b0817cf,#330d1dab 25%,#330d1d36 50%,transparent 75%,#21051199)}
+}

@@ -1,0 +1,44 @@
+.reply-hall {position:relative;display:grid;place-items:center;min-height:100svh;padding:5rem max(1.4rem,5vw);background:#3c1020 url('/art/paper.webp')}
+.reply-parchment {width:min(100%,46rem);color:#510f24;text-align:center;border:4px double #bb965b;padding:clamp(2rem,6vw,5rem) clamp(1rem,5vw,4.5rem);background:#fff0d8 url('/art/paper.webp');outline:1px solid #bc9458;outline-offset:4px;overflow-wrap:anywhere}
+.personal-greeting {animation:appear .7s ease-out both;font:500 clamp(1.2rem,2vw,1.85rem)/1.3 'Cormorant Garamond',serif;margin-top:.65rem;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.personal-greeting small {display:block;font:400 clamp(.82rem,1.05vw,1rem)/1.55 Lora,serif;margin:.35rem 0 0}
+.addressed .names {font-size:clamp(3.7rem,min(7.1vw,9.5vh),7rem);margin-top:.65rem}
+.addressed .folio-foot {gap:1rem;flex-wrap:wrap}
+.rsvp-shortcut {padding:.55rem .65rem;background:#410f23;color:#fff0d3;border-bottom:1px solid #bc9857;font-size:.86rem}
+.reply-hall {padding-block:clamp(5rem,10vw,10rem)}
+.reply-parchment {border-image:url('/art/invitation-parchment.webp') 150 80 110 fill / 56px 25px 45px stretch}
+.reply-parchment h2 {font:500 clamp(2.35rem,5vw,4.4rem)/1.08 'Cormorant Garamond',serif;text-wrap:balance}
+.reply-parchment .gilt-rule {margin:1.5rem auto}
+.reply-lotus {width:55px;height:45px;object-fit:contain;margin:0 auto 1rem}
+.reply-parchment p {line-height:1.65;margin:.65rem auto}
+.reply-recipient {font:500 1.6rem/1.4 'Cormorant Garamond',serif}
+.reply-action {display:inline-flex;align-items:center;margin:1.2rem auto .25rem;min-height:46px;padding:.65rem 1.45rem;background:#57142b;border:3px double #d0ac73;color:#fff2da}
+.reply-action:focus-visible {outline:2px solid #662138;outline-offset:3px}
+html[lang=hi] :is(.reply-parchment h2,.reply-recipient,.personal-greeting,.personal-greeting small) {font-family:'Noto Serif Devanagari',serif;line-height:1.55}
+html[lang=hi] .addressed .names {font-size:clamp(2.3rem,5vw,4.1rem)}
+@media(max-width:900px) and (orientation:portrait) {
+ .addressed:not(.courtyard) .folio {height:auto;min-height:100svh;display:grid}
+ .addressed:not(.courtyard) .paper {min-height:100svh;height:auto;padding:5.4rem 0 4.5rem}
+ .addressed .names{font-size:clamp(3.9rem,9.5svh,6.1rem)}
+ .addressed .monogram{width:clamp(43px,8svh,72px);margin-bottom:.5rem}
+ .addressed .folio-foot{gap:.4rem}
+ .addressed .rsvp-shortcut{font-size:.78rem}.addressed .explore{margin-inline-start:0}
+ .reply-parchment{padding:3.5rem max(1.25rem,5vw)}
+}
+
+
+.reply-form-fallback { margin-block:1.2rem }
+.reply-form-fallback p { font-size:.9rem }
+.reply-form-fallback .reply-action { margin-top:.2rem }
+.reply-frame {
+  display:block;
+  width:100%;
+  height:clamp(32rem,78svh,56rem);
+  border:1px solid #bb965b;
+  background:#fff5e3;
+}
+@media(max-width:600px) {
+  .reply-hall:has(.reply-frame) { padding-inline:.8rem }
+  .reply-parchment:has(.reply-frame) { padding-inline:.5rem }
+  .reply-parchment:has(.reply-frame) > :not(.reply-frame) { max-width:95% }
+}

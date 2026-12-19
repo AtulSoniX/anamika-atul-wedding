@@ -1,0 +1,67 @@
+.farewell {
+  position:relative; isolation:isolate; display:grid; grid-template-rows:1fr auto;
+  min-height:max(100svh, 42rem); overflow:hidden; text-align:center;
+  color:#fff5e3; background:#2c0b17; border-block-start:1px solid #c6a15b7d;
+}
+.farewell-scene,.farewell-motes {position:absolute;inset:0;pointer-events:none}
+.farewell-scene {z-index:-1;container-type:size}
+.farewell-art {position:absolute;top:50%;left:50%;width:max(min(100%,35rem),56.3cqh);aspect-ratio:9 / 16;transform:translate(-50%,-50%);overflow:hidden}
+.farewell-art img {width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}
+.farewell-scene::after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,#290b18b3 0%,#330d23c9 34%,#330d2357 59%,transparent 74%,#260a15e8 100%);
+}
+@media(min-width:680px){
+  .farewell-art {mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+}
+.farewell-inscription {
+  align-self:start;display:grid;justify-items:center;gap:.48rem;
+  margin-inline:auto;max-width:43rem;padding:clamp(2.4rem,7svh,5rem) 1rem 1rem;
+  text-shadow:0 2px 18px #260712,0 1px 5px #260712;
+}
+.farewell-monogram {width:clamp(77px,14vw,118px);height:clamp(64px,12vw,98px);object-fit:contain;filter:drop-shadow(0 0 10px #e8b56096)}
+.farewell-inscription .ornament {margin:.25rem auto .5rem}
+.farewell h2 {font:500 clamp(1.75rem,5.2vw,3.5rem)/1.15 'Cormorant Garamond',serif;text-wrap:balance}
+.farewell-love {font-size:clamp(.9rem,2vw,1.08rem);margin-top:.32rem}
+.farewell-names {font:400 clamp(2.3rem,8vw,4.75rem)/1 'Allura',cursive;padding:.08em .1em}
+.farewell time {color:#f3d499;font-size:clamp(.87rem,2vw,1rem)}
+html[lang=hi] .farewell :is(h2,.farewell-names,.farewell-love,button) {font-family:'Noto Serif Devanagari',serif}
+html[lang=hi] .farewell h2 {font-size:clamp(1.45rem,4.4vw,2.6rem);line-height:1.47}
+html[lang=hi] .farewell-names {font-size:clamp(1.48rem,5vw,2.6rem);line-height:1.45}
+.farewell-actions {
+  display:grid;justify-items:center;gap:.65rem;
+  margin-top:clamp(5rem,16svh,12rem);padding:1rem max(1rem,env(safe-area-inset-left),env(safe-area-inset-right)) max(1.45rem,env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,#260a15 62%);
+}
+.farewell .garden-replay {
+  display:inline-flex;align-items:center;position:static;transform:none;white-space:normal;
+  min-height:46px;padding:.55rem 1.15rem;margin:0;border:1px solid #c6a15b;color:#fff5e3;
+  border-radius:2px;font:500 clamp(1rem,2.25vw,1.25rem)/1.25 'Cormorant Garamond',serif;background:#441126;
+}
+.farewell-water,.farewell-diya {position:absolute;pointer-events:none}
+.farewell-water {top:69%;left:44%;width:12%;height:4.6%;background:radial-gradient(ellipse,#ffe6a79c,transparent 67%);opacity:.45}
+.farewell-diya {top:84.5%;height:5%;width:10%;background:radial-gradient(ellipse,#ffdb81bf,transparent 68%)}
+.farewell-diya.left {left:2.5%}.farewell-diya.right {right:2.5%}
+.farewell-motes i {position:absolute;top:var(--y);left:var(--x);width:3px;height:3px;border-radius:50%;background:#ffeab6;opacity:.35;box-shadow:0 0 7px #ffe0a9}
+@media(prefers-reduced-motion:no-preference) {
+  .farewell[data-arrived=true] .farewell-inscription {animation:farewell-reveal .8s ease-out both}
+  .farewell[data-arrived=true] .farewell-monogram {animation:farewell-reveal 1s ease-out both}
+  .farewell-water {animation:farewell-water 4.1s ease-in-out infinite alternate}
+  .farewell-diya {animation:farewell-light 2.7s ease-in-out infinite alternate}
+  .farewell-diya.right {animation-delay:-1.1s}
+  .farewell-motes i {animation:farewell-drift 7s var(--delay) ease-in-out infinite}
+  .farewell[data-active=false] :is(.farewell-water,.farewell-diya,.farewell-motes i) {animation-play-state:paused}
+}
+@keyframes farewell-reveal {from {opacity:0;transform:translateY(12px)}}
+@keyframes farewell-water {from {opacity:.13;transform:translateY(-3%) scaleX(.7)}to {opacity:.68;transform:translateY(8%) scaleX(1.07)}}
+@keyframes farewell-light {0%,60% {opacity:.28}40%,100% {opacity:.83}}
+@keyframes farewell-drift {0%,100% {opacity:0;transform:translateY(15px)}50% {opacity:.64;transform:translateY(-12px) translateX(5px)}}
+
+@media(min-width:901px) and (orientation:landscape){
+  .farewell-art{
+    width:max(100%,56.3cqh);top:62%;transform:translate(-50%,-62%);mask-image:none
+  }
+  .farewell-scene::after{
+    background:linear-gradient(180deg,#290b18bd,#330d23a3 38%,#330d2330 66%,#260a15a6)
+  }
+}

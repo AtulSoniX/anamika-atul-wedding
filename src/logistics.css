@@ -1,0 +1,78 @@
+.announcement-motto { max-width:31em; margin:.55rem auto 0; font-size:clamp(.83rem,1.18vw,1.1rem); text-wrap:balance; color:#fff2db }
+.announcement .formal-names span {animation:appear .85s ease-out .18s backwards}
+.announcement .formal-names span:last-child {animation-delay:.44s}
+.monogram-union {margin:auto auto 1.4rem;text-align:center}
+.union-emblem {display:flex;align-items:center;justify-content:center;gap:7px;margin:0 auto .75rem}
+.union-initials {width:clamp(68px,8vw,108px);height:auto}
+.union-lotus {width:25px;height:auto}
+.union-emblem i {width:clamp(18px,4vw,44px);height:1px;background:#a07636}
+.illuminated .union-initials {animation:seal-emerge 1.6s ease-out both}
+.illuminated .union-lotus:first-of-type {animation:lotus-left 1s ease-out both}
+.illuminated .union-lotus:last-child {animation:lotus-right 1s ease-out both}
+.illuminated .union-emblem i {animation:line-draw 1s .15s both}
+@keyframes line-draw {from{transform:scaleX(0)}}
+@keyframes lotus-left {from{opacity:0;transform:translateX(-15px)}}
+@keyframes lotus-right {from{opacity:0;transform:translateX(15px)}}
+@keyframes seal-emerge {0%{opacity:0;clip-path:inset(0 48%)}70%{filter:drop-shadow(0 0 8px #d6a85b);opacity:1}100%{clip-path:inset(0)}}
+.letter-language > p + p {margin-top:.8rem}
+.letter-families {display:flex;justify-content:center;flex-wrap:wrap;gap:1rem 2rem;margin-top:1.6rem}
+.letter-families > div {flex:1 1 12rem;border-top:1px solid #b7905c;padding-top:.8rem}
+.letter-families h4,.guest-parchment h3,.baraat-details h4 {font:500 1.55rem/1.4 var(--display)}
+.letter-families dt,.guest-facts dt {font-size:.84rem;margin-top:.5em}
+.letter-families dt {color:#724c32}
+.guest-chamber {isolation:isolate;position:relative;display:grid;place-items:center;min-height:100svh;padding:clamp(5rem,10vw,9rem) max(1.5rem,5vw);background:#371121}
+.guest-architecture {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4;z-index:-1}
+.guest-parchment {position:relative;width:min(100%,50rem);text-align:center;color:#510f24;padding:clamp(2.2rem,5vw,5rem) clamp(1.2rem,4vw,4.5rem);
+ border:4px double #b49053;outline:1px solid #9a753e;outline-offset:4px;background:url('/art/paper.webp'),#fff0d7}
+.guest-parchment::before,.guest-parchment::after {content:'';position:absolute;width:clamp(45px,9vw,96px);aspect-ratio:1.5;background:url('/art/floral-corner.webp') top left / contain no-repeat;pointer-events:none}
+.guest-parchment::before {top:6px;left:6px}.guest-parchment::after {bottom:6px;right:6px;transform:rotate(180deg)}
+.venue-symbol,.guest-lotus {width:44px;height:46px;object-fit:contain;color:#a77a39;margin:0 auto .9rem}
+.guest-parchment h2 {font:500 clamp(2.25rem,5vw,4.5rem)/1.1 var(--display);text-wrap:balance}
+.guest-parchment time {color:#694831}.guest-group {padding-block:1rem}.guest-group + .guest-group {border-top:1px solid #c6a15b80}
+.location-details,.baraat-details {width:100%;min-width:0}
+.location-details address {font-style:normal;white-space:pre-line;overflow-wrap:anywhere;line-height:1.65}
+.venue-name {font-size:1.35rem;margin:.7em auto .25em}
+.guest-facts {margin:1rem auto;line-height:1.65;overflow-wrap:anywhere}
+.guest-facts dt {font-weight:bold}.guest-facts dd {white-space:pre-line}
+.location-actions {display:flex;flex-wrap:wrap;gap:.4rem .75rem;justify-content:center;margin:.75rem auto}
+.location-actions:empty,.baraat-details:empty,.fest-timeline small:empty {display:none}
+.location-actions button,.location-actions a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:.45rem .7rem;border-bottom:1px solid #ba9865;line-height:1.45;text-wrap:balance}
+.location-actions :is(a,button):focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.location-actions a:hover,.location-actions button:hover {text-decoration:underline;text-underline-offset:4px}
+.venue-map {display:block;margin:1rem auto;width:100%;height:clamp(180px,34vh,340px);border:4px double #be9859;background:#e4cfaa}
+.fest-timeline small {display:block;font-size:.8rem;line-height:1.4;margin:.15rem 0;color:#703f31}
+.procession-lights {position:absolute;inset:0;pointer-events:none}
+.procession-lights i {position:absolute;width:9px;height:9px;top:30%;left:18%;border-radius:50%;background:#ffcd83;box-shadow:0 0 20px 8px #ecac5899;animation:fest-twinkle 3s ease-in-out alternate infinite}
+.procession-lights i:nth-child(2) {left:73%;top:40%;animation-delay:.55s}.procession-lights i:last-child{left:38%;top:65%;width:4px;height:4px;animation-delay:1s}
+#ceremony-baraat.performing .hall-painting img {animation:baraat-advance 7s ease-out both}
+@keyframes baraat-advance {to{transform:scale(1.025)}}
+#ceremony-baraat.performing .hall-script h3 {animation:appear .8s ease-out}
+html[lang=hi] :is(.guest-parchment h2,.guest-parchment h3,.baraat-details h4,.letter-families h4,.location-actions,.announcement-motto){font-family:var(--devanagari);line-height:1.55}
+@media(max-width:760px) {.hall-script:has(.location-details,.guest-facts,.location-actions) {background:linear-gradient(transparent,#310c1bed 13rem,#310c1b 95%)}
+.announcement-motto {font-size:.85rem}.gallery-spread {gap:0}.hall-nav a {min-height:44px;display:grid;align-items:center}}
+@media (prefers-reduced-motion:reduce) {.monogram-union *,.announcement * {animation:none!important}}
+
+
+.scroll-chamber .unrolled .parchment {border-image:url('/art/invitation-parchment.webp') 150 80 110 fill / 49px 26px 38px stretch;padding-block:clamp(3.5rem,7vw,5.5rem)}
+.scroll-chamber .parchment::before,.scroll-chamber .parchment::after {display:none}
+.guest-parchment .gilt-rule {margin-inline:auto}
+.petals i {animation-play-state:inherit}
+.courtyard .lantern {animation-play-state:paused}
+.union-emblem {position:relative}
+.union-petals {position:absolute;inset:0;pointer-events:none}
+.union-petals b {position:absolute;top:0;left:17%;width:12px;height:12px;opacity:0;background:url('/art/petal.webp') center/contain no-repeat}
+.union-petals b:nth-child(2) {left:64%;animation-delay:.27s!important}.union-petals b:last-child {left:81%;animation-delay:.5s!important}
+.illuminated .union-petals b {animation:union-petal 2.1s ease-out both}
+@keyframes union-petal {15%{opacity:.65}100%{opacity:0;transform:translate(18px,70px) rotate(110deg)}}
+.announcement .formal-names:focus {outline:none}
+@media(max-width:900px) and (orientation:portrait) {
+ .reveal-veil {background:linear-gradient(to bottom,#300c19e0 0%,#330d1d91 33%,#370f1e6e 44%,transparent 56%,transparent 72%,#260915de 100%)}
+}
+.guest-links {display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:1.25rem}
+.guest-links:empty {display:none}
+.guest-links a {display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid #b48d53;font-size:.95rem}
+.guest-links a:focus-visible {outline:2px solid #713447;outline-offset:3px}
+.location-actions .directions-button {padding-inline:1.2rem;border:3px double #956d39;border-radius:3px;background:#e2c58c;color:#3c1721;text-shadow:none}
+@media(max-width:760px) {
+ .hall-script:has(.event-message):not(:has(.location-details,.guest-facts,.location-actions)) {background:linear-gradient(transparent 20%,#310c1a66 51%,#310c1be6 88%)}
+}
