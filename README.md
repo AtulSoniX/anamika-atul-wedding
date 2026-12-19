@@ -33,5 +33,5 @@ For local RSVP setup, copy `.env.example` to `.env.local` and fill in the three 
 
 - Edit approved copy and family details in `src/wedding.ts`. The ceremony dates, venue addresses and Maps URLs are in `src/confirmed-itinerary.ts`. Change event artwork or descriptions in `src/catalog.ts`.
 - The main wedding date remains 31 January. Phere and Vidaai begin after midnight on 1 February. Times and calendar files use Asia/Kolkata. The Mehendi venue and Baraat assembly point remain unconfigured. Both supplied Maps URLs are search links pending final pin verification.
-- For an approved soundtrack, place the recording in `public/audio/` and set `wedding.music` to its local path, such as `audio/wedding.mp3`. Keep the recording's licence with the project. The music control shows a message when no recording is configured.
+- For an approved soundtrack, place the recording in `public/audio/` and set `wedding.music` to its local path, such as `audio/wedding.mp3`. Keep the recording's licence with the project. Music controls appear when a soundtrack is configured.
 - Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`. Run `pnpm test:browser` against the built site and `pnpm test:guests` for a production build served under a simulated GitHub Pages subpath. Browser checks use installed Chrome or the executable in `CHROME_PATH`.
