@@ -122,7 +122,7 @@ function Invitation() {
   }
   function music() {
     const player=audio.current
-    if(!player){setMusicInfo(v=>!v);return}
+    if(!player)return
     if(!player.paused&&!player.muted){
       musicOptOut.current=true
       player.muted=true
@@ -137,11 +137,10 @@ function Invitation() {
     setScene('opening')
     if(wedding.music)void startMusic()
   }
-  function soundControl(atFarewell=false) {
-    if(atFarewell&&!wedding.music)return null
+  function soundControl() {
+    if(!wedding.music)return null
     return <button className="sound grid place-items-center" type="button" onClick={music}
-      aria-label={wedding.music?(musicState==='on'?copy.on:copy.off):copy.music}
-      aria-expanded={wedding.music?undefined:musicInfo} aria-pressed={wedding.music?musicState==='on':undefined}>
+      aria-label={musicState==='on'?copy.on:copy.off} aria-pressed={musicState==='on'}>
       <Icon name={musicState==='on'?'sound':'muted'}/>
     </button>
   }
@@ -168,7 +167,7 @@ function Invitation() {
         <div className="controls flex items-center">
           {languageControl}
           {soundControl()}
-          {musicInfo && <p role="status" className="music-note">{musicState==='error'?copy.failed:copy.silent}</p>}
+          {musicInfo && musicState==='error' && <p role="status" className="music-note">{copy.failed}</p>}
         </div>
       </header>
       <div className="paper">
@@ -196,7 +195,7 @@ function Invitation() {
     </section>
     {court && <Chambers response={<Rsvp guest={guest} lang={lang} form={rsvpUrl}/>} lang={lang} prayerRef={prayer} petals={<Petals/>} languageControl={languageControl}/>}
     {court&&<Farewell key={lang} lang={lang} replay={replay}
-      music={<>{soundControl(true)}{musicInfo&&musicState==='error'&&<span role="status">{copy.failed}</span>}</>} petals={<Petals/>}/>}
+      music={<>{soundControl()}{musicInfo&&musicState==='error'&&<span role="status">{copy.failed}</span>}</>} petals={<Petals/>}/>}
     {wedding.music&&<audio ref={audio} src={asset(wedding.music)} loop preload="none" onError={()=>{setMusicState('error');setMusicInfo(true)}}/>}
   </main>
 }
