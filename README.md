@@ -1,5 +1,11 @@
 # Anamika & Atul · Wedding Invitation
 
+## Review the four-page design
+
+In the local review checkout, use `git switch minimal-four-page` for the current design, `git switch pastel-three-page` for the previous review, or `git switch --detach original-wedding-design` for the original. Run `pnpm dev` after switching. The existing GitHub Pages workflow remains manual.
+
+Guests open the palace doors and reach the invitation, with the Ganesha image and prayer above the couple, families and date reveal. Continue to Celebrations to swipe the jharokha artwork, use the arrow buttons or pick a ceremony indicator. RSVP and venue details expand on request. The garden farewell has its own page with Replay Invitation.
+
 A bilingual static invitation for the wedding celebration on 31 January 2027, with ten ceremonies from 29 January through 1 February in Asia/Kolkata. The invitation opens through the palace doors and continues through the prayer, wedding scroll, scratch-to-reveal countdown, festivities, RSVP, and farewell. See [Artwork](ARTWORK.md) for the original paintings and runtime assets.
 
 ## Preview locally

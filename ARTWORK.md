@@ -8,7 +8,7 @@ The original PNG paintings live in the project root. Runtime paths below are rel
 | Same doorway painting | `petal.webp` | Falling petals in the entrance and prayer chamber |
 | Rajasthani Sunset Palace Courtyard.png | `palace-courtyard.webp` | Door reveal, countdown architecture and full courtyard view |
 | Ornate Gold Wedding Monogram with Peacocks.png | `monogram.webp`, `lotus.webp`, `floral-corner.webp` | Original अ–A lettering, lotus, gallery border, parchment flowers and seal |
-| Ornate Gold Monogram Wedding Emblem.png | `shrine-frame.webp` | Masked gold arch, hanging canopy, pillars and plinth |
+| Ornate Gold Monogram Wedding Emblem.png | `shrine-frame.webp` | Fixed jharokha foreground for the ceremony carousel, with the scalloped arch, pendant, carved pillars and sill |
 | Same emblem | `gallery-peacock.webp` | Unused original emblem crop |
 | Same emblem | `scroll-tooling.webp` | Embossed gold frieze on the two parchment handles |
 | Procedural grain from the preparation script | `paper.webp` | Texture on the parchment and chamber grounds |
