@@ -85,7 +85,7 @@ time{font:500 clamp(1.03rem,1.55vw,1.42rem) 'Cormorant Garamond',serif;letter-sp
 .folio-foot{bottom:clamp(32px,5vh,55px);color:#efdbb7}
 .explore{display:flex;align-items:center;gap:13px;text-transform:uppercase;font:500 .77rem 'Cormorant Garamond',serif;letter-spacing:.17em}
 .scene-marks{display:flex;gap:8px}.scene-marks i{background:none;border:1px solid #f2dcb8}.scene-marks i:first-child,.opening .scene-marks i:nth-child(2){background:#f2dcb8}
-.petals{position:absolute;inset:0;overflow:hidden;z-index:2}
+.petals{position:fixed;inset:0;overflow:hidden;z-index:2}
 .petals i{position:absolute;top:-3%;width:16px;height:12px;background:url('/art/petal.webp') center/contain no-repeat;animation:drift linear infinite;opacity:0}
 @keyframes drift{0%{transform:translate3d(0,0,0) rotate(15deg);opacity:0}8%,85%{opacity:.52}100%{transform:translate3d(6vw,110svh,0) rotate(315deg);opacity:0}}
 .family{font:500 clamp(1.3rem,2vw,1.9rem) 'Cormorant Garamond',serif;color:#efdbb7}

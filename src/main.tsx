@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { motion, useReducedMotion, useInView, MotionConfig, type Transition } from 'motion/react'
+import { motion, useReducedMotion, MotionConfig, type Transition } from 'motion/react'
 import '@fontsource/allura/latin-400.css'
 import '@fontsource/cormorant-garamond/latin-500.css'
 import '@fontsource/lora/latin-400.css'
@@ -13,16 +13,19 @@ import { art, asset } from './assets'
 import { googleFormLink, guestName, readInvitation, rsvpSettings } from './invitation'
 import { Chambers } from './Chambers'
 import { Farewell } from './Farewell'
+import { Festivities } from './Festivities'
+import { GuestChambers } from './Logistics'
+import './pastel.css'
 
 type Scene = 'closed' | 'opening' | 'courtyard'
+type Screen = {page: 'invitation' | 'celebrations' | 'farewell'; anchor?: string; visitedCelebrations?: boolean}
 const ease = [0.42, 0, 0.21, 1] as const
 
-function Icon({ name }: { name: 'sound' | 'muted' | 'envelope' | 'down' }) {
+function Icon({ name }: { name: 'sound' | 'muted' | 'envelope' }) {
   const paths = {
     sound: <><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></>,
     muted: <><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="m16 9 6 6m0-6-6 6"/></>,
-    envelope: <><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></>,
-    down: <><path d="M12 3v17m-5-6 5 6 5-6"/></>
+    envelope: <><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></>
   }
   return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>
 }
@@ -59,9 +62,7 @@ function Palace({scene, reduced, onOpened}: {scene: Scene; reduced: boolean; onO
 }
 
 function Petals() {
-  const layer = useRef<HTMLDivElement>(null)
-  const visible = useInView(layer)
-  return <div ref={layer} style={{animationPlayState:visible ? 'running' : 'paused'}} className="petals pointer-events-none" aria-hidden="true">{Array.from({length:9},(_,i)=>
+  return <div className="petals pointer-events-none" aria-hidden="true">{Array.from({length:9},(_,i)=>
     <i key={i} style={{left:(5+i*11.1)+'%',animationDuration:(12+i%4*2.8)+'s',animationDelay:(-i*3.65)+'s'}}/>)}</div>
 }
 const guest = readInvitation(new URLSearchParams(window.location.search))
@@ -75,10 +76,9 @@ function Invitation() {
   const [musicInfo,setMusicInfo]=useState(false)
   const musicOptOut=useRef(false)
   const [iteration,setIteration]=useState(0)
+  const [screen,setScreen]=useState<Screen>()
   const audio=useRef<HTMLAudioElement>(null)
-  const heading=useRef<HTMLHeadingElement>(null)
   const openButton=useRef<HTMLButtonElement>(null)
-  const prayer=useRef<HTMLElement>(null)
   const reduced=!!useReducedMotion()
   const copy=wedding[lang]
   const recipient = guestName(guest,lang)
@@ -98,7 +98,28 @@ function Invitation() {
     const hold = window.setTimeout(() => setScene('opening'), reduced ? 220 : 800)
     return () => window.clearTimeout(hold)
   }, [iteration, scene, reduced])
-  useEffect(()=>{if(court)heading.current?.focus({preventScroll:true})},[court])
+  useEffect(()=>{
+    if(!court)return
+    const hold=window.setTimeout(()=>{
+      const anchor=window.location.hash.slice(1)
+      const farewell=anchor==='farewell'||anchor==='courtyard-painting'
+      const celebration=/^(festivities|celebrations|rsvp|wedding-venue|guest-assistance|ceremony-[a-z-]+)$/.test(anchor)
+      setScreen(farewell ? {page:'farewell'} : celebration ? {page:'celebrations',anchor,visitedCelebrations:true} : {page:'invitation'})
+    },reduced?0:620)
+    return ()=>window.clearTimeout(hold)
+  },[court,reduced])
+  useEffect(()=>{
+    if(!screen)return
+    const frame=requestAnimationFrame(()=>{
+      const page=document.getElementById(screen.page)
+      const target=(screen.anchor && document.getElementById(screen.anchor)) || page
+      if(screen.anchor==='rsvp'||screen.anchor==='wedding-venue'||screen.anchor==='guest-assistance')target?.querySelector('details')?.setAttribute('open','')
+      if(target===page)window.scrollTo({top:0,behavior:'instant'})
+      else target?.scrollIntoView({block:'start',behavior:'instant'})
+      target?.focus({preventScroll:true})
+    })
+    return ()=>cancelAnimationFrame(frame)
+  },[screen])
   useEffect(()=>{
     if(!musicInfo)return
     const dismiss=window.setTimeout(()=>setMusicInfo(false),4200)
@@ -106,6 +127,10 @@ function Invitation() {
   },[musicInfo])
   function replay() {
     window.scrollTo({top:0,behavior:'instant'})
+    const url=new URL(window.location.href)
+    url.hash=''
+    history.replaceState(history.state,'',url)
+    setScreen(undefined)
     setScene('closed');setIteration(n=>n+1)
     requestAnimationFrame(()=>openButton.current?.focus({preventScroll:true}))
   }
@@ -150,17 +175,32 @@ function Invitation() {
     url.searchParams.set('lang',language)
     history.replaceState(history.state,'',url)
   }
+  function navigate(page: Screen['page'], anchor?: 'rsvp') {
+    const url=new URL(window.location.href)
+    url.hash=anchor || page
+    history.replaceState(history.state,'',url)
+    setScreen(current=>({page,anchor,visitedCelebrations:page==='celebrations'||current?.visitedCelebrations}))
+  }
   const languageControl = (
     <div className="language flex items-center" role="group" aria-label={lang==='en'?'Language':'भाषा'}>
       <button lang={lang} aria-pressed={lang==='en'} onClick={()=>selectLanguage('en')}>{copy.languageNames.en}</button>
       <button lang={lang} aria-pressed={lang==='hi'} onClick={()=>selectLanguage('hi')}>{copy.languageNames.hi}</button>
     </div>
   )
-  return <main className={'invitation '+scene+' addressed'} data-scene={scene}>
-    <section className="folio relative isolate">
+  const pageTools=(active: Screen['page'])=><nav className="chamber-tools" aria-label={copy.pageNavigation}>
+    <div className="page-tabs">
+      <button type="button" aria-current={active==='invitation'?'page':undefined} onClick={()=>navigate('invitation')}>{copy.invitationPage}</button>
+      <button type="button" aria-current={active==='celebrations'?'page':undefined} onClick={()=>navigate('celebrations')}>{copy.celebrationsPage}</button>
+      <button type="button" aria-current={active==='farewell'?'page':undefined} onClick={()=>navigate('farewell')}>{copy.farewellPage}</button>
+    </div>
+    <div className="page-utilities controls">{languageControl}{soundControl()}
+      {musicInfo && musicState==='error' && <p role="status" className="music-note">{copy.failed}</p>}
+    </div>
+  </nav>
+  return <main className={'invitation '+scene+' addressed'} data-scene={scene} data-page={screen?.page || 'entrance'}>
+    {!screen && <section className="folio relative isolate" aria-label={copy.title}>
       <Palace key={iteration} scene={scene} reduced={reduced} onOpened={()=>setScene('courtyard')}/>
       <div className="vellum" aria-hidden="true"/>
-      <Petals/>
       <div className="page-frame" aria-hidden="true">{['tl','tr','bl','br'].map(c=><i key={c} className={c}/>)}</div>
       <header className="topline flex items-center justify-between">
         <div className="wordmark flex items-center"><img src={art('lotus')} alt=""/><span>{copy.title}</span></div>
@@ -170,32 +210,41 @@ function Invitation() {
           {musicInfo && musicState==='error' && <p role="status" className="music-note">{copy.failed}</p>}
         </div>
       </header>
-      <div className="paper">
-        <div className={'inscription '+(court?'announcement':'')} key={court?'announcement':'entrance'}>
+      {!court && <div className="paper">
+        <div className="inscription">
           <img className="monogram" src={art('monogram')} alt=""/>
-          {court ? <>
-            <p className="family">{copy.family}</p>{copy.invite && <p className="invite-line">{copy.invite}</p>}
-            <h1 className="formal-names" ref={heading} tabIndex={-1}><span>{copy.bride}</span><em>{copy.galleryJoin}</em><span>{copy.groom}</span></h1>
-          </>:<>
-            <p className="blessing" lang={lang}><i/>{copy.salutation}<i/></p>
-            <div className="personal-greeting">{greeting}</div>
-            <h1 className="names"><span>{copy.short[0]}</span><em>{copy.join}</em><span>{copy.short[1]}</span></h1>
-          </>}
+          <p className="blessing" lang={lang}><i/>{copy.salutation}<i/></p>
+          <div className="personal-greeting">{greeting}</div>
+          <h1 className="names"><span>{copy.short[0]}</span><em>{copy.join}</em><span>{copy.short[1]}</span></h1>
           <div className="ornament" aria-hidden="true"><i/><b/><i/></div>
-          {court && <><p className="announcement-motto">{copy.motto}</p></>}
-          {!court &&
-            <button ref={openButton} className="open-button inline-flex items-center" disabled={ready==='loading'||scene==='opening'} onClick={openInvitation}><Icon name="envelope"/><span>{ready==='loading'?copy.loading:ready==='error'?copy.retry:copy.open}</span></button>}
+          <button ref={openButton} className="open-button inline-flex items-center" disabled={ready==='loading'||scene==='opening'} onClick={openInvitation}><Icon name="envelope"/><span>{ready==='loading'?copy.loading:ready==='error'?copy.retry:copy.open}</span></button>
         </div>
-      </div>
+      </div>}
       <div className="folio-foot flex items-center justify-end">
-        {court && rsvpUrl && <a className="rsvp-shortcut" href="#rsvp">RSVP</a>}
-        {court?<button className="explore" onClick={()=>{prayer.current?.scrollIntoView({behavior:reduced?'instant':'smooth'});prayer.current?.focus({preventScroll:true})}}>{copy.explore}<Icon name="down"/></button>:<div className="scene-marks" aria-hidden="true"><i/><i/><i/></div>}
+        {!court && <div className="scene-marks" aria-hidden="true"><i/><i/><i/></div>}
       </div>
       <span className="sr-only" role="status">{scene==='opening'?copy.opening:''}</span>
-    </section>
-    {court && <Chambers response={<Rsvp guest={guest} lang={lang} form={rsvpUrl}/>} lang={lang} prayerRef={prayer} petals={<Petals/>} languageControl={languageControl}/>}
-    {court&&<Farewell key={lang} lang={lang} replay={replay}
-      music={<>{soundControl()}{musicInfo&&musicState==='error'&&<span role="status">{copy.failed}</span>}</>} petals={<Petals/>}/>}
+    </section>}
+    {screen && <section id="invitation" className="palace-chambers pastel-page" hidden={screen.page!=='invitation'}
+      tabIndex={-1} aria-label={copy.invitationPage}>
+      {pageTools('invitation')}
+      <Chambers lang={lang} onCelebrations={()=>navigate('celebrations')}/>
+    </section>}
+    {screen?.visitedCelebrations && <section id="celebrations" className="palace-chambers pastel-page celebrations-page" hidden={screen.page!=='celebrations'}
+      tabIndex={-1} aria-label={copy.celebrationsPage}>
+      {pageTools('celebrations')}
+      <Festivities lang={lang} events={wedding.ceremonies} initialId={screen.anchor?.startsWith('ceremony-')?screen.anchor.slice(9):undefined}
+        onRsvp={rsvpUrl ? ()=>navigate('celebrations','rsvp') : undefined}/>
+      <GuestChambers lang={lang}/>
+      <Rsvp guest={guest} lang={lang} form={rsvpUrl}/>
+      <div className="page-end"><button type="button" className="page-action farewell-next" onClick={()=>navigate('farewell')}>{copy.farewellNext} <span aria-hidden="true">→</span></button></div>
+    </section>}
+    {screen?.page==='farewell' && <section id="farewell" className="palace-chambers pastel-page farewell-page"
+      tabIndex={-1} aria-label={copy.farewellPage}>
+      {pageTools('farewell')}
+      <Farewell lang={lang} replay={replay} music={<>{soundControl()}{musicInfo&&musicState==='error'&&<span role="status">{copy.failed}</span>}</>}/>
+    </section>}
+    {screen && <Petals/>}
     {wedding.music&&<audio ref={audio} src={asset(wedding.music)} loop preload="none" onError={()=>{setMusicState('error');setMusicInfo(true)}}/>}
   </main>
 }

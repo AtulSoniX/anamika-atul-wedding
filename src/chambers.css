@@ -78,10 +78,6 @@ html[lang=hi] .chamber-heading { font-family: var(--devanagari); line-height: 1.
 .shloka { font-size: clamp(1.25rem, 2.05vw, 2.1rem); color: #e9c587 }
 .chamber .shloka { line-height: 1.95 }
 .shloka span { display: block }
-.prayer-translation { font-size: clamp(1rem, 1.27vw, 1.2rem); line-height: 1.8; margin-top: 1.55rem; max-width: 33rem }
-
-.prayer-translation h3 { color: #e9c587; margin-bottom: .3rem; font-size: .95rem }
-.prayer-blessing { margin: 1.2rem 0 0; color: #e5cbaa; font-size: .94rem; line-height: 1.7 }
 
 .gallery-spread {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
@@ -173,7 +169,6 @@ html[lang=hi] .clock :is(strong,span) { font-family: var(--devanagari); letter-s
   .shrine { width: min(76vw, 37svh, 310px) }
   .prayer-chamber { padding-inline: 22px }
   .gilt-rule { margin: 1.15rem auto }
-  .prayer-translation { margin: 1rem auto 0 }
   .gallery-heading { font-size: .88rem }
   .gallery-monogram { margin-bottom: 1rem }
   .pair-english { margin: 1rem 0 }

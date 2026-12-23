@@ -56,7 +56,6 @@ html[lang=hi] :is(.guest-parchment h2,.guest-parchment h3,.baraat-details h4,.le
 .scroll-chamber .unrolled .parchment {border-image:url('/art/invitation-parchment.webp') 150 80 110 fill / 49px 26px 38px stretch;padding-block:clamp(3.5rem,7vw,5.5rem)}
 .scroll-chamber .parchment::before,.scroll-chamber .parchment::after {display:none}
 .guest-parchment .gilt-rule {margin-inline:auto}
-.petals i {animation-play-state:inherit}
 .courtyard .lantern {animation-play-state:paused}
 .union-emblem {position:relative}
 .union-petals {position:absolute;inset:0;pointer-events:none}

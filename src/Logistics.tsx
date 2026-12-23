@@ -79,7 +79,7 @@ export function LocationDetails({venue,lang,directionLabel,legacy}: {
     {address && <address>{address}</address>}
     <Details rows={[[copy.landmark,venue.landmark?.[lang]],[copy.parking,venue.parking?.[lang]],
       [copy.entry,venue.arrival?.[lang]],[copy.stay,venue.accommodation?.[lang]],[copy.guests,venue.instructions?.[lang]]]}/>
-    {embed && wedding.features.mapPreviews && <MapPreview url={embed} lang={lang} hasLink={!!open}/>}
+    {embed && wedding.features.mapPreviews && <MapPreview key={lang} url={embed} lang={lang} hasLink={!!open}/>}
     <div className="location-actions">
       {directions && <External primary url={directions}>{directionLabel || wedding[lang].directions}</External>}
       {open && <External url={open}>{!directions && directionLabel ? directionLabel : copy.openMap}</External>}
@@ -116,7 +116,10 @@ function Chamber({id,title,children}: {id:string;title:string;children:ReactNode
       {id === 'wedding-venue' ? <svg className="venue-symbol" viewBox="0 0 48 52" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
         <path d="M24 47S8 32 8 20a16 16 0 1 1 32 0c0 12-16 27-16 27Z"/><path d="M14 23c2-5 5-4 6-8l4-5 4 5c1 4 4 3 6 8m-17 1h14m-12 0v6h10v-6"/></svg> :
         <img className="guest-lotus" src={art('lotus')} loading="lazy" alt=""/>}
-      <h2 id={id+'-title'}>{title}</h2><div className="gilt-rule" aria-hidden="true"/>{children}
+      <details>
+        <summary><h2 id={id+'-title'}>{title}</h2><span aria-hidden="true">+</span></summary>
+        <div className="gilt-rule" aria-hidden="true"/>{children}
+      </details>
     </div>
   </section>
 }
@@ -150,14 +153,6 @@ function publicWeddingVenue() {
   const event = orderedCeremonies(wedding.ceremonies).find(e=>e.id === 'wedding')
   const venue = event ? ceremonyVenue(event) : wedding.venues[wedding.weddingVenueId] || {}
   return {event,venue}
-}
-
-export function GuestLinks({lang}: {lang:Language}) {
-  const c = wedding[lang].logistics
-  return <div className="guest-links">
-    {wedding.features.venue && hasVenue(publicWeddingVenue().venue,lang) && <a href="#wedding-venue">{c.venueTitle}</a>}
-    {wedding.features.guestAssistance && (guideGroups(lang).length > 0 || approvedIds(wedding.guestGuide.contactIds).length > 0) && <a href="#guest-assistance">{c.guestTitle}</a>}
-  </div>
 }
 
 export function GuestChambers({lang}: {lang:Language}) {

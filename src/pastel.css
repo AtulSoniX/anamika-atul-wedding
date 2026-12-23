@@ -1,0 +1,207 @@
+.pastel-page {
+  --parchment-ivory: #fff5e8;
+  --dusty-rose: #d8a4a8;
+  --pastel-peach: #f4d5bf;
+  --champagne: #d6b987;
+  --sage: #b8c5ae;
+  --pastel-ink: #510f24;
+  --pastel-rule: #a47b47;
+  --reading: #633a38;
+  color: var(--pastel-ink);
+  background: var(--parchment-ivory);
+  min-height: 100svh;
+  animation: appear .45s ease-out both;
+}
+.pastel-page[hidden] { display: none }
+.pastel-page :is(button,a,summary,[tabindex]):focus-visible {
+  outline: 2px solid var(--pastel-ink);
+  outline-offset: 3px;
+}
+.pastel-page .chamber-tools {
+  position: sticky; top: 0;
+  height: auto; display: flex; align-items: center; justify-content: space-between;
+  gap: .6rem; padding: max(.45rem, env(safe-area-inset-top)) max(.65rem, env(safe-area-inset-right)) .45rem max(.65rem, env(safe-area-inset-left));
+  background: var(--parchment-ivory); border-bottom: 1px solid var(--champagne);
+  pointer-events: auto;
+}
+.page-tabs,.page-utilities { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem }
+.page-tabs button {
+  min-height: 44px; padding: .25rem .45rem;
+  font: 500 clamp(.85rem, 3.4vw, 1.12rem)/1.35 var(--display);
+  border-bottom: 2px solid transparent;
+}
+.page-tabs button[aria-current] { border-bottom-color: var(--pastel-ink) }
+html[lang=hi] .page-tabs button { font-family: var(--devanagari); font-size: clamp(.79rem, 3.3vw, 1rem) }
+.pastel-page .language { background: #f8e4d9; color: var(--pastel-ink); border-color: #b38c69; box-shadow: none }
+.pastel-page .language button { min-height: 36px; color: var(--pastel-ink) }
+.pastel-page .language [aria-pressed=true] { background: var(--pastel-ink); color: var(--parchment-ivory) }
+.page-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 44px; padding: .45rem 1.1rem; border: 3px double var(--champagne);
+  background: var(--pastel-ink); color: var(--parchment-ivory); text-wrap: balance;
+}
+.page-action:hover { background: #742338 }
+
+.invitation-sheet {
+  max-width: 42rem; margin: auto; padding: 1.5rem clamp(1.15rem, 5vw, 2.5rem) 2rem;
+}
+.invitation-sheet .royal-scroll { width: 100%; filter: none }
+.invitation-sheet .parchment {
+  display: grid; gap: .85rem; padding: clamp(1.15rem, 3vw, 2rem) clamp(.75rem, 4vw, 1.6rem);
+  background: #fffbf4; border: 1px solid var(--champagne); outline: none;
+}
+.invitation-sheet .parchment::before,.invitation-sheet .parchment::after { display: none }
+.invitation-sheet .scroll-rod {
+  height: 9px; left: -1%; width: 102%; border-radius: 3px; box-shadow: none;
+}
+.invitation-sheet .scroll-rod::before,.invitation-sheet .scroll-rod::after { width: 6px; left: -2px }
+.invitation-sheet .scroll-rod::after { left: auto; right: -2px }
+.invitation-sheet :is(.prayer-chamber,.gallery-chamber,.scroll-chamber,.countdown-chamber) {
+  min-height: 0; overflow: visible; padding: 0; background: transparent; box-shadow: none;
+}
+.invitation-sheet :is(.prayer-chamber,.gallery-chamber,.scroll-chamber,.countdown-chamber)::before { display: none }
+.invitation-sheet .prayer-chamber { padding: 0 0 1.45rem }
+.invitation-sheet .prayer-layout {
+  grid-template-columns: minmax(0, 1fr); gap: .65rem; align-items: center; text-align: center;
+}
+.invitation-sheet .shrine { width: clamp(7rem, 32vw, 9.5rem); outline-offset: 2px; box-shadow: none }
+.invitation-sheet .prayer-words { color: var(--reading) }
+.invitation-sheet .chamber-heading { font-size: clamp(1.55rem, 5vw, 2.65rem); color: var(--pastel-ink) }
+.invitation-sheet .gilt-rule { margin: .65rem auto }
+.invitation-sheet :is(.shloka,.invocation) { color: var(--pastel-ink) }
+.invitation-sheet .shloka { font-size: clamp(.98rem, 3.3vw, 1.35rem); line-height: 1.65 }
+.invitation-sheet .invocation { font-size: .95rem; margin: 0 0 .15rem }
+.invitation-sheet .monogram-union { margin-bottom: .15rem }
+.invitation-sheet .union-emblem { margin-bottom: .25rem }
+.invitation-sheet .union-initials { width: clamp(3rem, 13vw, 5rem) }
+.invitation-sheet .gallery-heading {
+  font-size: clamp(1.15rem, 4vw, 1.8rem); text-transform: none; letter-spacing: 0;
+}
+.gallery-invite { max-width: 37ch; color: var(--reading); font-size: .84rem; text-wrap: balance }
+.invitation-sheet .pair-english { font-size: clamp(2rem, 8vw, 3.6rem); margin: .6rem 0 .25rem }
+.invitation-sheet .pair-hindi { font-size: clamp(1.3rem, 5vw, 2.2rem); margin: .55rem 0 .15rem }
+.invitation-sheet .gallery-parentage { margin: .12rem auto .25rem; font-size: .79rem }
+.invitation-sheet .letter-language { padding: 0; margin: .85rem auto 0; font-size: .86rem; line-height: 1.64 }
+.invitation-sheet .letter-language h3 { font-size: 1.45rem; margin-bottom: .3rem }
+.invitation-sheet .letter-language p + p { margin-top: .4rem }
+.invitation-sheet .letter-families:not(:empty) { margin-top: .7rem }
+.invitation-sheet .letter-families:empty { display: none }
+.invitation-sheet .signature { margin-top: .35rem; font-size: 1.65rem }
+.family-letter { margin: .65rem auto 0; color: var(--reading); font-size: .85rem }
+.family-letter summary { cursor: pointer; min-height: 44px; padding: .65rem .35rem; text-underline-offset: .2rem; text-decoration: underline }
+.family-letter .letter-language h3 { display: none }
+.invitation-sheet .countdown-chamber { border-top: 1px solid var(--champagne); padding-top: .65rem }
+.invitation-sheet .date-seal { min-height: 3.4rem; background: var(--pastel-peach) }
+.invitation-sheet .reveal-space { min-height: 0; margin: .4rem 0 .65rem }
+.invitation-sheet .scratch-prompt,.invitation-sheet .clock-zone { font-size: .82rem }
+.invitation-sheet .reveal-date { margin: 0; min-height: 44px; padding: .15rem .45rem }
+.invitation-sheet .clock { margin: .65rem auto .25rem }
+.invitation-sheet .clock > div { gap: .25rem }
+.invitation-sheet .clock strong { font-size: clamp(1.65rem, 7vw, 3.4rem) }
+.invitation-sheet .clock span { font-size: clamp(.65rem, 3vw, .86rem) }
+
+.celebrations-page { background: var(--parchment-ivory) }
+.fest-carousel {
+  max-width: 76rem; padding: clamp(.7rem, 3vw, 2rem) clamp(.75rem, 4vw, 3rem) .55rem; margin: auto;
+}
+.fest-header { text-align: center; margin-bottom: .8rem }
+.fest-header img { width: 32px; height: 26px; object-fit: contain; margin: 0 auto .2rem }
+.fest-header h2 { font: 500 clamp(1.75rem, 6vw, 3.7rem)/1.12 var(--display); text-wrap: balance }
+.fest-header p { font-size: .82rem; color: var(--reading); margin: .3rem 0 }
+.fest-header .fest-rsvp { margin-top: .4rem }
+html[lang=hi] .fest-header h2 { font-family: var(--devanagari); line-height: 1.45 }
+.fest-carousel .event-hall {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: .35rem;
+  min-height: 0; background: transparent; color: var(--pastel-ink);
+}
+.fest-carousel .event-hall::after { display: none }
+.jharokha {
+  position: relative; isolation: isolate; overflow: hidden; margin: auto;
+  width: min(100%, 30rem); aspect-ratio: 1; touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.jharokha-aperture,.jharokha-track,.jharokha-frame,.fest-carousel .hall-painting { position: absolute; inset: 0 }
+.jharokha-aperture {
+  background: #401525;
+  /* The vertices sit under the scalloped trim in the 800 px architectural artwork. */
+  clip-path: polygon(
+    50% 2%, 47% 4.9%, 43% 6.6%, 40% 8.4%, 38% 10.5%, 37.3% 12%,
+    34.5% 11.4%, 31% 11.9%, 27.8% 13.4%, 25.8% 15.8%, 24.5% 17.2%,
+    21.4% 17.1%, 18.1% 18.3%, 15.6% 20.2%, 14.3% 22.3%, 13% 25%,
+    10.7% 26.5%, 8.2% 28.9%, 6.5% 32%, 5.8% 37%, 3.4% 39.8%,
+    2.5% 44%, 4.7% 49%, 4.7% 93.6%,
+    95.3% 93.6%, 95.3% 49%, 97.5% 44%, 96.6% 39.8%, 94.2% 37%,
+    93.5% 32%, 91.8% 28.9%, 89.3% 26.5%, 87% 25%, 85.7% 22.3%,
+    84.4% 20.2%, 81.9% 18.3%, 78.6% 17.1%, 75.5% 17.2%, 74.2% 15.8%,
+    72.2% 13.4%, 69% 11.9%, 65.5% 11.4%, 62.7% 12%, 62% 10.5%,
+    60% 8.4%, 57% 6.6%, 53% 4.9%
+  );
+}
+.jharokha-frame { width: 100%; height: 100%; pointer-events: none }
+.fest-carousel .hall-painting { min-height: 0 }
+.fest-carousel .hall-painting img { object-position: 50% var(--ceremony-focal-point, 59%) }
+.fest-carousel .hall-painting::after { background: linear-gradient(0deg,#260b193d,transparent 16% 90%,#260b193b) }
+#ceremony-engagement,#ceremony-tilak { --ceremony-focal-point: 85% }
+#ceremony-haldi,#ceremony-vidaai { --ceremony-focal-point: 73% }
+#ceremony-reception { --ceremony-focal-point: 28% }
+.carousel-navigation {
+  display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center;
+  gap: .45rem; max-width: 30rem; margin: .5rem auto 0; text-align: center;
+}
+.carousel-arrow {
+  display: grid; place-items: center; min-height: 44px; border: 1px solid var(--pastel-rule);
+  border-radius: 50%; background: var(--pastel-peach);
+  font: 500 1.85rem/.75 var(--display);
+}
+.carousel-arrow:disabled { opacity: .42; cursor: default }
+.slide-name h3 { font: 500 clamp(1.7rem, 6vw, 3.2rem)/1.12 var(--display); text-wrap: balance }
+.slide-name span { color: var(--reading); font-size: .72rem; line-height: 1.4 }
+html[lang=hi] .slide-name h3 { font: 400 clamp(1.2rem, 5vw, 2rem)/1.6 var(--devanagari) }
+.carousel-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .2rem }
+.carousel-pagination button { display: grid; place-items: center; width: 33px; height: 32px }
+.carousel-pagination button span {
+  border: 1px solid var(--pastel-rule); width: 8px; height: 8px; transform: rotate(45deg);
+  background: var(--parchment-ivory);
+}
+.carousel-pagination button[aria-current] span { background: var(--pastel-ink); border-color: var(--pastel-ink) }
+.carousel-details { min-width: 0; padding: .65rem .7rem .45rem; text-align: center; border-block: 1px solid var(--champagne) }
+.carousel-details .ceremony-emblem { display: block; width: 42px; margin: -.25rem auto .1rem; filter: drop-shadow(0 1px 1px #785136) }
+.fest-carousel .hall-script { position: static; min-width: 0; padding: 0; background: none !important; text-shadow: none }
+.fest-carousel .hall-script time { color: var(--pastel-ink); font-size: .96rem; line-height: 1.45; letter-spacing: 0 }
+.fest-carousel .hall-script :is(p,address) { font-size: .86rem; line-height: 1.5; margin: .2rem 0 }
+.fest-carousel .hall-script .venue-name { font-size: 1rem; margin: .2rem auto }
+.fest-carousel .location-actions { margin: .35rem auto; gap: .2rem .5rem; font-size: .79rem }
+.fest-carousel .map-verification { font-size: .72rem; margin: .35rem 0 }
+.celebrations-page :is(#festivities,#rsvp,#wedding-venue,#guest-assistance) { scroll-margin-top: 4.5rem }
+.celebrations-page :is(.guest-chamber,.reply-hall) {
+  min-height: 0; padding: .55rem clamp(.75rem, 4vw, 3rem); background: transparent;
+}
+.celebrations-page .guest-architecture { display: none }
+.celebrations-page :is(.guest-parchment,.reply-parchment) {
+  width: min(100%, 46rem); padding: .45rem .8rem;
+  background: var(--parchment-ivory) url('/art/paper.webp');
+  border: 1px solid var(--pastel-rule); outline: none;
+}
+.celebrations-page .reply-parchment { background-color: color-mix(in srgb,var(--dusty-rose) 20%,var(--parchment-ivory)); border-color: #a57b80 }
+.celebrations-page .guest-parchment { background-color: color-mix(in srgb,var(--sage) 26%,var(--parchment-ivory)); border-color: #849376 }
+.celebrations-page :is(.guest-lotus,.venue-symbol,.reply-lotus,.guest-parchment::before,.guest-parchment::after) { display: none }
+.celebrations-page summary {
+  cursor: pointer; list-style: none; min-height: 44px; display: flex; align-items: center;
+  justify-content: space-between; gap: .75rem; padding: .4rem .2rem; text-align: left;
+}
+.celebrations-page summary::-webkit-details-marker { display: none }
+.celebrations-page summary h2 { font-size: clamp(1.1rem, 4vw, 1.65rem) }
+.celebrations-page summary span { font-size: 1.4rem }
+.celebrations-page details[open] > summary span { transform: rotate(45deg) }
+.celebrations-page .reply-frame { height: clamp(28rem, 70svh, 50rem) }
+.page-end { display: flex; justify-content: center; padding: 1rem 1rem 1.5rem }
+.farewell-page { display: grid; grid-template-rows: auto 1fr }
+.farewell-page .farewell { min-height: 0 }
+.farewell-page .farewell-actions { margin-top: clamp(2rem, 8svh, 6rem) }
+.farewell-page .farewell :focus-visible { outline-color: var(--parchment-ivory) }
+
+@media (min-width: 790px) {
+  .pastel-page .chamber-tools { padding-inline: clamp(1rem, 4vw, 3.5rem) }
+  .fest-carousel .event-hall { grid-template-columns: minmax(0,1.06fr) minmax(0,.94fr); gap: 1rem; align-items: start }
+  .carousel-details { margin-top: 1rem; border: 1px solid var(--champagne); padding: 1.2rem .9rem .9rem }
+}

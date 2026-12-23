@@ -2,8 +2,6 @@ import {art,asset} from './assets'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { wedding, weddingDate, weddingInstant, type Language } from './wedding'
-import { Festivities } from './Festivities'
-import { GuestChambers } from './Logistics'
 import { DateSeal } from './DateSeal'
 import { orderedCeremonies } from './ceremonySchedule'
 import './chambers.css'
@@ -17,8 +15,8 @@ function Reveal({children, className}: {children: ReactNode; className?: string}
     transition={{duration: reduced ? 0 : 0.8, ease: silkEase}}>{children}</motion.div>
 }
 
-function Prayer({lang, prayerRef, petals}: {
-  lang: Language; prayerRef: RefObject<HTMLElement | null>; petals: ReactNode
+function Prayer({lang, prayerRef}: {
+  lang: Language; prayerRef: RefObject<HTMLElement | null>
 }) {
   const reduced = useReducedMotion()
   const {scrollYProgress} = useScroll({target: prayerRef, offset: ['start end', 'end start']})
@@ -27,7 +25,6 @@ function Prayer({lang, prayerRef, petals}: {
   const {image, invocation, verse} = wedding.prayer
   const copy = wedding[lang]
   return <section id="vandana" ref={prayerRef} tabIndex={-1} className={'chamber prayer-chamber'+(visible ? ' lit' : '')} aria-labelledby="prayer-heading">
-    {petals}
     <div className="prayer-layout">
       <motion.div className="shrine" style={{y: reduced ? 0 : drift}}>
         <img className="shrine-image" loading="lazy" decoding="async" src={asset(image.src)}
@@ -39,11 +36,6 @@ function Prayer({lang, prayerRef, petals}: {
         <div className="gilt-rule" aria-hidden="true"/>
         <p className="invocation" lang="sa-Deva">{invocation}</p>
         <p className="shloka" lang="sa-Deva">{verse.map(line => <span key={line}>{line}</span>)}</p>
-        <div className="prayer-translation" lang={lang}>
-          <h3>{copy.meaningLabel}</h3>
-          <p>{copy.prayerMeaning}</p>
-        </div>
-        <p className="prayer-blessing">{copy.blessing}</p>
       </Reveal>
     </div>
   </section>
@@ -77,22 +69,21 @@ function GalleryName({person, lang}: {person: 'bride' | 'groom'; lang: Language}
 }
 
 function Gallery({lang}: {lang: Language}) {
-  return <section className="chamber gallery-chamber" aria-labelledby="gallery-heading">
-    <ScrollSheet>
+  const copy=wedding[lang]
+  return <section className="gallery-chamber" aria-labelledby="gallery-heading">
       <div className="gallery-spread">
         <div className="gallery-inscription">
           <MonogramReveal/>
-          <h2 id="gallery-heading" className="gallery-heading">{wedding[lang].gallery}</h2>
-          <div className={lang === 'en' ? 'pair-english' : 'pair-hindi'} lang={lang}>
+          <h2 id="gallery-heading" className="gallery-heading">{copy.family}</h2>
+          {copy.invite && <p className="gallery-invite">{copy.invite}</p>}
+          <Reveal className={lang === 'en' ? 'pair-english' : 'pair-hindi'}>
             <GalleryName person="bride" lang={lang}/>
-            <span>{wedding[lang].galleryJoin}</span>
+            <span>{copy.galleryJoin}</span>
             <GalleryName person="groom" lang={lang}/>
-          </div>
+          </Reveal>
           <div className="gilt-rule" aria-hidden="true"/>
-
         </div>
       </div>
-    </ScrollSheet>
   </section>
 }
 
@@ -103,8 +94,7 @@ function Letter({lang}: {lang: Language}) {
     <p>{wedding[lang].closing}</p>
     <div className="letter-families">{(['bride','groom'] as const).map(side=>{
       const f = wedding.families[side], labels = wedding[lang].logistics
-      const rows = [[side === 'bride' ? wedding[lang].brideParents : wedding[lang].groomParents,parentsOf(side,lang)],
-        [labels.grandparents,f.grandparents?.map(n=>n[lang]).filter(Boolean).join(', ')],
+      const rows = [[labels.grandparents,f.grandparents?.map(n=>n[lang]).filter(Boolean).join(', ')],
         [labels.members,f.members?.map(n=>n[lang]).filter(Boolean).join(', ')],[labels.hometown,f.hometown?.[lang]]].filter(([,v])=>v)
       return rows.length > 0 && <div key={side}><h4>{side === 'bride' ? labels.brideFamily : labels.groomFamily}</h4>
         <dl>{rows.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div>
@@ -132,11 +122,11 @@ function ScrollSheet({children}: {children: ReactNode}) {
 
 function RoyalScroll({lang}: {lang: Language}) {
   return <section className="chamber scroll-chamber" aria-label={wedding[lang].letter}>
-    <ScrollSheet>
-      <img loading="lazy" className="scroll-lotus" src={art('lotus')} alt=""/>
-      <Letter lang={lang}/>
-      <div className="parchment-seal" aria-hidden="true"><img loading="lazy" src={art('monogram')} alt=""/></div>
-    </ScrollSheet>
+      <Gallery lang={lang}/>
+      <details className="family-letter">
+        <summary>{wedding[lang].letter}</summary>
+        <Letter lang={lang}/>
+      </details>
   </section>
 }
 
@@ -169,7 +159,7 @@ function LiveCountdown({lang}: {lang: Language}) {
   </div>
 }
 
-function Countdown({lang}: {lang: Language}) {
+function Countdown({lang,onCelebrations}: {lang: Language;onCelebrations:()=>void}) {
   const [revealed, setRevealed] = useState(false)
   const date = useRef<HTMLTimeElement>(null)
   const copy = wedding[lang]
@@ -179,10 +169,7 @@ function Countdown({lang}: {lang: Language}) {
   function revealDate() { setRevealed(true) }
 
   return <section className="chamber countdown-chamber" aria-labelledby="countdown-heading">
-    <img className="countdown-palace" loading="lazy" src={art('palace-courtyard')} alt=""/>
-    <ScrollSheet>
       <div className="countdown-content">
-        <img className="countdown-lotus" loading="lazy" src={art('lotus')} alt=""/>
         <h2 className="chamber-heading" id="countdown-heading">{copy.countdown}</h2>
         <div className="gilt-rule" aria-hidden="true"/>
         <div className="date-seal">
@@ -195,22 +182,22 @@ function Countdown({lang}: {lang: Language}) {
             <button type="button" className="reveal-date" onClick={revealDate}>{copy.revealDate}</button>
           </div>}
         </div>
-        {orderedCeremonies(wedding.ceremonies).length > 0 && <a className="festivities-link" href="#festivities">{copy.festivities}</a>}
+        {orderedCeremonies(wedding.ceremonies).length > 0 && <button className="page-action" type="button" onClick={onCelebrations}>{copy.celebrationsNext} <span aria-hidden="true">→</span></button>}
       </div>
-    </ScrollSheet>
   </section>
 }
 
-export function Chambers({lang, prayerRef, petals, languageControl,response}: {
-  lang: Language; prayerRef: RefObject<HTMLElement | null>; petals: ReactNode; languageControl: ReactNode; response: ReactNode
+export function Chambers({lang, onCelebrations}: {
+  lang: Language; onCelebrations:()=>void
 }) {
-  return <div className="palace-chambers">
-    <div className="chamber-tools">{languageControl}</div>
-    <Prayer lang={lang} prayerRef={prayerRef} petals={petals}/>
-    <Gallery lang={lang}/>
-    <RoyalScroll lang={lang}/>
-    <Countdown lang={lang}/>
-    <Festivities lang={lang} events={wedding.ceremonies}/>
-    <GuestChambers key={lang} lang={lang}/>{response}
+  const prayerRef=useRef<HTMLElement>(null)
+  return <div className="invitation-composition">
+    <div className="invitation-sheet">
+      <Prayer lang={lang} prayerRef={prayerRef}/>
+      <ScrollSheet>
+        <RoyalScroll lang={lang}/>
+        <Countdown lang={lang} onCelebrations={onCelebrations}/>
+      </ScrollSheet>
+    </div>
   </div>
 }

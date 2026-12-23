@@ -1,20 +1,11 @@
 import {art,asset} from './assets'
-import { Fragment, useId, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
-import { useInView, useReducedMotion } from 'motion/react'
+import {useId,useRef,useState,type CSSProperties,type PointerEvent} from 'react'
+import {animate,motion,useInView,useMotionValue,useReducedMotion} from 'motion/react'
 import { wedding, type Ceremony, type CeremonyEffect, type Language } from './wedding'
-import { ceremonyDate, ceremonyDay, downloadCeremony, googleCalendar, eventTime, orderedCeremonies } from './ceremonySchedule'
-import { BaraatDetails, Contacts, GuestLinks, LocationDetails } from './Logistics'
+import { ceremonyDate, downloadCeremony, googleCalendar, eventTime, orderedCeremonies } from './ceremonySchedule'
+import { BaraatDetails, Contacts, LocationDetails } from './Logistics'
 import { ceremonyVenue } from './locations'
 import './festivities.css'
-
-function goTo(event: MouseEvent<HTMLAnchorElement>, reduced: boolean) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  const section = document.getElementById(event.currentTarget.hash.slice(1))
-  if (!section) return
-  event.preventDefault()
-  section.focus({preventScroll: true})
-  section.scrollIntoView({behavior: reduced ? 'instant' : 'smooth', block: 'start'})
-}
 
 function CeremonyEmblem({effect}: {effect?: CeremonyEffect}) {
   const gradient = useId()
@@ -49,28 +40,27 @@ function PetalFall({rose}: {rose: boolean}) {
   </div>
 }
 
-function EventChamber({event, next, lang}: {event: Ceremony; next?: Ceremony; lang: Language}) {
-  const section=useRef<HTMLElement>(null)
-  const visible=useInView(section,{amount:"some"})
-  const reduced=!!useReducedMotion()
+function CeremonyPainting({event,performing,direction,reduced}:{
+  event:Ceremony;performing:boolean;direction:number;reduced:boolean
+}) {
+  return <motion.div className="hall-painting"
+    initial={reduced?false:{x:direction*48,opacity:.35}}
+    animate={{x:0,opacity:1}} transition={{duration:reduced?0:.38,ease:'easeOut'}}>
+    <picture>
+      <source media="(max-width: 600px)" srcSet={art('ceremonies/'+event.id+'-phone')}/>
+      <img src={asset(event.art)} loading="lazy" decoding="async" alt="" draggable={false}/>
+    </picture>
+    {performing && (event.effect==='fire'||event.effect==='marigold'||event.effect==='procession') && <PetalFall rose={event.effect!=='marigold'}/>}
+    {performing && event.effect==='procession' && <div className="procession-lights" aria-hidden="true"><i/><i/><i/></div>}
+  </motion.div>
+}
+
+function EventDetails({event,lang}: {event: Ceremony;lang: Language}) {
   const copy=wedding[lang]
   const date=ceremonyDate(event,lang)
   const venue=ceremonyVenue(event)
   const calendar=googleCalendar(event,lang)
-  return <section id={'ceremony-'+event.id} ref={section} tabIndex={-1}
-    aria-labelledby={'heading-'+event.id} className={'event-hall'+(visible&&!reduced?' performing':'')}
-    style={{'--ceremony-accent':event.accent} as CSSProperties}>
-    <div className="hall-painting"><picture>
-      <source media="(max-width: 600px)" srcSet={art('ceremonies/'+event.id+'-phone')}/>
-      <img src={asset(event.art)} loading="lazy" decoding="async" alt=""/>
-    </picture>
-      {visible && !reduced && (event.effect==='fire'||event.effect==='marigold'||event.effect==='procession') && <PetalFall rose={event.effect!=='marigold'}/>}
-      {visible && !reduced && event.effect==='procession' && <div className="procession-lights" aria-hidden="true"><i/><i/><i/></div>}
-    </div>
-    <div className="hall-script">
-      <CeremonyEmblem effect={event.effect}/>
-      <h3 id={'heading-'+event.id}>{event.title[lang]}</h3>
-      <div className="gilt-rule" aria-hidden="true"/>
+  return <div className="hall-script">
       {date && <time dateTime={event.date ? event.date+(eventTime(event)?'T'+eventTime(event)+wedding.utcOffset:'') : eventTime(event) || undefined}>{date}</time>}
       {event.description?.[lang] && <p className="event-message">{event.description[lang]}</p>}
       {event.message?.[lang] && <p className="event-message">{event.message[lang]}</p>}
@@ -84,44 +74,106 @@ function EventChamber({event, next, lang}: {event: Ceremony; next?: Ceremony; la
         <a href={calendar} target="_blank" rel="noreferrer">{copy.logistics.googleCalendar}</a>
       </div>}
 
-    </div>
-    <nav className="hall-nav" aria-label={event.title[lang]}>
-      <a href="#festivities" onClick={e=>goTo(e,reduced)}>{copy.allCeremonies}</a>
-      {next && <a href={'#ceremony-'+next.id} onClick={e=>goTo(e,reduced)}>{copy.nextCeremony} · {next.title[lang]}</a>}
-    </nav>
-  </section>
+  </div>
 }
 
-/** A future authorized event list can feed both the timeline and its target sections. */
-export function Festivities({lang, events}: {lang: Language; events: readonly Ceremony[]}) {
+export function Festivities({lang,events,initialId,onRsvp}: {
+  lang:Language;events:readonly Ceremony[];initialId?:string;onRsvp?:()=>void
+}) {
   const sequence=orderedCeremonies(events)
-  const [previewId,setPreviewId]=useState<string>()
-  const preview=sequence.find(e=>e.id===previewId) || sequence[0]
+  const [selection,setSelection]=useState(()=>({index:Math.max(0,sequence.findIndex(e=>e.id===initialId)),direction:1}))
+  const index=Math.min(selection.index,sequence.length-1)
+  const event=sequence[index]
+  const frame=useRef<HTMLDivElement>(null)
+  const start=useRef<{id:number;x:number;y:number}|null>(null)
+  const offset=useMotionValue(0)
+  const visible=useInView(frame)
   const reduced=!!useReducedMotion()
-  if (!preview) return null
-  return <>
-    <section id="festivities" tabIndex={-1} className="fest-index" aria-labelledby="fest-title">
-      <div className="fest-preview" aria-hidden="true">
-        <img src={asset(preview.art)} loading="lazy" alt=""/>
-        <div className="preview-caption">{preview.title[lang]}</div>
+  const copy=wedding[lang]
+  const formatIndex=new Intl.NumberFormat(lang==='hi'?'hi-IN-u-nu-deva':'en-IN')
+  if(!event)return null
+
+  function select(next:number) {
+    if(next<0||next>=sequence.length||next===index)return false
+    offset.jump(0)
+    setSelection({index:next,direction:Math.sign(next-index)})
+    return true
+  }
+  function resetSwipe() {
+    start.current=null
+    if(reduced)offset.jump(0)
+    else void animate(offset,0,{duration:.2,ease:'easeOut'})
+  }
+  function drag(event:PointerEvent<HTMLDivElement>) {
+    const from=start.current
+    if(!from||from.id!==event.pointerId||reduced)return
+    const x=event.clientX-from.x, y=event.clientY-from.y
+    if(Math.abs(x)>Math.abs(y)*1.2)offset.jump(Math.max(-64,Math.min(64,x*.35)))
+  }
+  function release(event:PointerEvent<HTMLDivElement>) {
+    const from=start.current
+    if(!from||from.id!==event.pointerId)return
+    const x=event.clientX-from.x, y=event.clientY-from.y
+    start.current=null
+    if(Math.abs(x)>40 && Math.abs(x)>Math.abs(y)*1.35 && select(index-Math.sign(x)))return
+    resetSwipe()
+  }
+
+  return <section id="festivities" tabIndex={-1} className="fest-carousel" aria-labelledby="fest-title">
+    <header className="fest-header">
+      <img src={art('lotus')} loading="lazy" alt=""/>
+      <h2 id="fest-title">{copy.festivities}</h2>
+      <p>{copy.swipeCeremonies}</p>
+      {onRsvp && <a className="page-action fest-rsvp" href="#rsvp" onClick={e=>{
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+        e.preventDefault()
+        onRsvp()
+      }}>{copy.rsvpShortcut}</a>}
+    </header>
+    <div id={'ceremony-'+event.id} tabIndex={-1}
+      className={'event-hall'+(visible&&!reduced?' performing':'')}
+      style={{'--ceremony-accent':event.accent} as CSSProperties}>
+      <div className="carousel-stage">
+        <div className="jharokha" ref={frame} tabIndex={0} aria-label={copy.chooseCeremony}
+            onKeyDown={e=>{
+              if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+                e.preventDefault()
+                select(index+(e.key==='ArrowRight'?1:-1))
+              }
+            }}
+            onPointerDown={e=>{
+              if(!e.isPrimary||e.button!==0)return
+              offset.jump(0)
+              start.current={id:e.pointerId,x:e.clientX,y:e.clientY}
+              e.currentTarget.setPointerCapture(e.pointerId)
+            }}
+            onPointerMove={drag} onPointerUp={release}
+            onPointerCancel={resetSwipe} onLostPointerCapture={()=>{if(start.current)resetSwipe()}}>
+          <div className="jharokha-aperture">
+            <motion.div className="jharokha-track" style={{x:offset}}>
+              <CeremonyPainting key={event.id} event={event} performing={visible&&!reduced} direction={selection.direction} reduced={reduced}/>
+            </motion.div>
+          </div>
+          <img className="jharokha-frame" src={art('shrine-frame')} width="800" height="800"
+            loading="lazy" decoding="async" alt="" draggable={false}/>
+        </div>
+        <div className="carousel-navigation">
+          <button type="button" className="carousel-arrow" aria-label={copy.previousCeremony} onClick={()=>select(index-1)} disabled={index===0}>‹</button>
+          <div className="slide-name" aria-live="polite" aria-atomic="true">
+            <h3>{event.title[lang]}</h3>
+            <span>{formatIndex.format(index+1)} / {formatIndex.format(sequence.length)}</span>
+          </div>
+          <button type="button" className="carousel-arrow" aria-label={copy.nextCeremony} onClick={()=>select(index+1)} disabled={index===sequence.length-1}>›</button>
+        </div>
+        <div className="carousel-pagination" role="group" aria-label={copy.chooseCeremony}>
+          {sequence.map((ceremony,i)=><button type="button" key={ceremony.id} aria-label={ceremony.title[lang]} title={ceremony.title[lang]}
+            aria-current={i===index?'true':undefined} onClick={()=>select(i)}><span/></button>)}
+        </div>
       </div>
-      <div className="timeline-page">
-        <img className="timeline-lotus" src={art('lotus')} loading="lazy" alt=""/>
-        <h2 id="fest-title">{wedding[lang].festivities}</h2>
-        <nav aria-labelledby="fest-title"><ol className="fest-timeline">
-          {sequence.map((event,i)=><Fragment key={event.id}>
-            {event.date&&event.date!==sequence[i-1]?.date&&<li className="fest-day"><time dateTime={event.date}>{ceremonyDay(event.date,lang)}</time></li>}
-            <li>
-            <a href={'#ceremony-'+event.id} onPointerEnter={()=>setPreviewId(event.id)}
-              onFocus={()=>setPreviewId(event.id)} onClick={e=>goTo(e,reduced)}>
-              <img src={asset(event.thumbnail || event.art)} loading="lazy" width="40" height="48" alt=""/>
-              <span>{event.title[lang]}<small>{[ceremonyDate(event,lang,false),ceremonyVenue(event).name?.[lang]].filter(Boolean).join(' · ')}</small></span>
-            </a>
-          </li></Fragment>)}
-        </ol></nav>
-        <GuestLinks lang={lang}/>
+      <div className="carousel-details">
+        <CeremonyEmblem key={event.id} effect={event.effect}/>
+        <EventDetails key={event.id+lang} event={event} lang={lang}/>
       </div>
-    </section>
-    {sequence.map((event,i)=><EventChamber key={event.id} event={event} next={sequence[i+1]} lang={lang}/>)}
-  </>
+    </div>
+  </section>
 }

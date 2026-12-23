@@ -15,8 +15,8 @@ const words = {
   },
 }
 
-export function Farewell({lang,replay,music,petals}:{
-  lang:Language;replay:()=>void;music:ReactNode;petals:ReactNode
+export function Farewell({lang,replay,music}:{
+  lang:Language;replay:()=>void;music:ReactNode
 }) {
   const garden=useRef<HTMLElement>(null)
   const active=useInView(garden,{amount:.12})
@@ -35,7 +35,6 @@ export function Farewell({lang,replay,music,petals}:{
       </div>
       <div className="farewell-motes">{Array.from({length:7},(_,i)=>
         <i key={i} style={{'--x':(9+i*13.7)+'%','--y':(32+i*19%54)+'%','--delay':(-i*1.73)+'s'} as CSSProperties}/>)}</div>
-      {petals}
     </div>
     <div className="farewell-inscription">
       <img className="farewell-monogram" src={art('monogram')} width="118" height="98" alt="" loading="lazy"/>
